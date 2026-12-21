@@ -1,0 +1,474 @@
+{
+  "select": {
+    "criteria": "독자: 언리얼 엔진(C++)으로 일하는 게임 클라이언트 개발자.\n고를 것: 독자가 이번 주에 직접 검토하거나, 업데이트하거나, 작업 방식을 바꿀 이유가 생기는 소식.\n- 우선: 엔진·도구·라이브러리의 새 버전과 변경점, 성능·빌드·디버깅에 영향을 주는 변화, 플랫폼·스토어 규정 변화, 구현 방법을 구체적으로 다룬 기술 사례\n- 제외: 투자·인수·인사·노조·실적 같은 회사 소식, 게임 출시·판매 소식, 행사 일정·발표 모집, 아트 전용 내용, 포트나이트 제작(UEFN·Verse) 전용 내용",
+    "candidates": 32,
+    "passed_label": 5,
+    "picked": [
+      {
+        "title": "Creating a 3D Model with Unreal Canvas in UE 5.9",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=HWGwg49i6Vk",
+        "at": "2026-12-18T21:26:43+00:00",
+        "category": "엔진",
+        "score": 2,
+        "event": "Unreal Canvas 도입 및 3D 모델 생성",
+        "reason": "언리얼 엔진 5.9에 새로 도입된 Unreal Canvas와 AI 기반 3D 메시 생성 기능은 C++ 및 클라이언트 개발 워크플로우에 직접적인 영향을 주기 때문에 가장 중요합니다."
+      },
+      {
+        "title": "Nintendo appears to update eShop guidelines to ban low-effort copycat games",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/console/nintendo-appears-to-update-eshop-guidelines-to-bar-extremely-low-effort-games",
+        "at": "2026-12-14T14:57:15+00:00",
+        "category": "플랫폼·정책",
+        "score": 2,
+        "event": "닌텐도 e숍 규정 변경",
+        "reason": "플랫폼 스토어 규정의 변화는 빌드 배포와 심사 과정에 직접적인 영향을 주므로 개발자가 반드시 검토해야 합니다."
+      },
+      {
+        "title": "Give yourself a game security primer with GDC's anti-cheat report",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/programming/give-yourself-a-game-security-primer-with-gdc-s-anti-cheat-report",
+        "at": "2026-12-18T16:03:06+00:00",
+        "category": "도구",
+        "score": 2,
+        "event": "GDC 안티치트 리포트",
+        "reason": "보안 및 치트 대응에 대한 최신 인사이트는 게임 클라이언트 개발 및 구조 설계에 참고할 수 있는 유용한 기술 자료입니다."
+      }
+    ],
+    "rejected": [
+      {
+        "title": "On, Dasher! Inside Brown Bag Films’ all-in Unreal Engine pipeline",
+        "source": "UE 공식 뉴스",
+        "url": "https://www.unrealengine.com/spotlights/on-dasher-inside-brown-bag-films-all-in-unreal-engine-pipeline",
+        "at": "2026-12-18T00:00:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "실시간 파이프라인 도입 사례를 다루나 애니메이션 중심이라 C++ 개발자에게는 직접적인 연관성이 낮습니다.",
+        "category": "기술 사례",
+        "score": 1
+      },
+      {
+        "title": "Unreal Fest Returns to Seattle in June 2027: Call for Proposals Now Open",
+        "source": "UE 공식 뉴스",
+        "url": "https://www.unrealengine.com/events/apply-to-present-at-unreal-fest-seattle-2027",
+        "at": "2026-12-17T00:00:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "행사 일정 및 발표 모집 공고이므로 업무와 무관합니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Learn face rigging in Unreal Engine with the Face Rig Workshop",
+        "source": "UE 공식 뉴스",
+        "url": "https://www.unrealengine.com/learning/learn-face-rigging-in-unreal-engine-with-the-face-rig-workshop",
+        "at": "2026-12-15T00:00:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "아티스트와 애니메이터를 위한 페이스 리깅 워크숍이므로 클라이언트 개발자 업무와 거리가 멀다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "A Deep Dive into Verse, the New Verse VM, and Predicts | Creating in Fortnite",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=Gowd0we_TEE",
+        "at": "2026-12-18T22:40:21+00:00",
+        "stage": "1차 라벨",
+        "reason": "포트나이트 전용 스크립트 언어인 Verse 및 UEFN 관련 내용이므로 제외 대상입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Verse Loops, For & Case Expressions Explained",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=gaJr5kEMD8U",
+        "at": "2026-12-18T19:00:23+00:00",
+        "stage": "1차 라벨",
+        "reason": "포트나이트 제작 전용 언어인 Verse 문법 설명이므로 관련이 없습니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "On, Dasher! Inside Brown Bag Films’ all-in Unreal Engine pipeline",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=-Bh2oy_v2Ok",
+        "at": "2026-12-18T16:01:28+00:00",
+        "stage": "1차 라벨",
+        "reason": "애니메이션 제작 파이프라인 인터뷰 영상으로 개발 업무와는 거리가 멉니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Unreal Engine Gold Service Partner Sizzle Reel",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=prOV5z_0uGw",
+        "at": "2026-12-17T19:00:04+00:00",
+        "stage": "1차 라벨",
+        "reason": "서비스 파트너 홍보 영상이므로 기술 검토에 도움이 되지 않습니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Highlights from the Unreal Engine Face Rig Workshop",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=1_dqj2t_n6c",
+        "at": "2026-12-15T19:28:11+00:00",
+        "stage": "1차 라벨",
+        "reason": "아트 및 리깅 결과물 하이라이트 영상으로 개발자 업무와 무관합니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "007 First Light sequel announced in conjunction with Amazon MGM",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/007-first-light-sequel-announced-in-conjunction-with-amazon-mgm",
+        "at": "2026-12-18T19:30:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 출시 및 후속작 발표 소식은 제외 대상입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Sony CEO says the company is not rushing its next-generation consoles",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/sony-ceo-says-the-company-is-not-rushing-to-next-generation",
+        "at": "2026-12-18T18:42:07+00:00",
+        "stage": "1차 라벨",
+        "reason": "콘솔 하드웨어 출시 전략에 대한 경영진 발언이므로 관련이 없습니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "'It's fine if they all leave:' RGG studio head dismisses growing female fanbase in livestream appearance",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/marketing/-it-s-fine-if-they-all-leave-rgg-studio-head-dismisses-growing-female-fanbase-in-livestream-appearance",
+        "at": "2026-12-18T16:45:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "인사 및 구설수 관련 회사 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Head of Halo Studios Pierre Hintze is departing the company",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/console/report-head-of-halo-studios-pierre-hintze-is-departing-the-company",
+        "at": "2026-12-17T19:45:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "임원 퇴사 및 인사 소식은 제외 대상입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Myst creator Rand Miller retires, Cyan Worlds taps new CEO",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/myst-creator-rand-miller-retires-cyan-worlds-taps-new-ceo",
+        "at": "2026-12-17T19:01:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "경영진 은퇴 및 인사 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "GameMaker restructures, lays off undisclosed number of staff",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/gamemaker-restructures-lays-off-undisclosed-number-of-staff",
+        "at": "2026-12-17T17:31:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "엔진 회사 구조조정 및 감원 소식으로 개발 업무와 무관합니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Blackbird Interactive unionizes with CWA Canada",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/pc/blackbird-interactive-unionizes-with-cwa-canada",
+        "at": "2026-12-17T16:08:39+00:00",
+        "stage": "1차 라벨",
+        "reason": "노조 결성 관련 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Panic lowers price of Playdate to $199",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/console/panic-lowers-price-of-playdate-to-199",
+        "at": "2026-12-16T21:15:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "하드웨어 가격 인하 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Report: Don't Nod's Lost Records: Bloom and Rage is being adapted for TV",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/report-don-t-nod-s-lost-records-gets-a-tv-series-adaptation",
+        "at": "2026-12-16T20:10:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 IP의 미디어 믹스 적응 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Report: The Game Awards asked for cash to keep leaked Star Wars remake trailer in broadcast",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/pc/report-after-leak-a-star-wars-remake-trailer-nearly-got-bumped-from-the-game-awards",
+        "at": "2026-12-16T19:01:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 행사 및 마케팅 관련 가십성 뉴스입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "1047 Games shares candid postmortem of Splitgate, Empulse struggles",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/splitgate-developers-1047-games-reveal-they-are-still-around-in-postmortem-assessment",
+        "at": "2026-12-16T18:15:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "개발 스튜디오의 포스트모템을 다루나 구체적인 C++ 클라이언트 기술 구현보다는 경영 및 프로젝트 실패담에 가깝습니다.",
+        "category": "기술 사례",
+        "score": 1
+      },
+      {
+        "title": "Savvy Games Group and Electronic Arts officially merge, with Andrew Wilson as CEO",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/saudi-arabia-s-public-investment-fund-officially-merges-savvy-games-group-with-electronic-arts",
+        "at": "2026-12-16T17:09:02+00:00",
+        "stage": "1차 라벨",
+        "reason": "기업 인수합병 소식은 제외 대상입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "'If you’re a minority or a woman, they've got chainsaws out' Saros lead actor says harassment may halt his work in games",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/console/saros-actor-rahul-kohli-suggests-he-may-never-act-in-video-games-again-if-you-re-a-minority-or-a-woman-they-ve-got-chainsaws-out-",
+        "at": "2026-12-15T19:10:07+00:00",
+        "stage": "1차 라벨",
+        "reason": "업계 사회적 이슈 및 인터뷰 내용입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Obituary: Game accessibility advocate Thomas Westin passes away",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/design/obituary-game-accessibility-advocate-thomas-westin-passes-away",
+        "at": "2026-12-15T18:28:46+00:00",
+        "stage": "1차 라벨",
+        "reason": "부고 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "007 First Light reaches over 5 million copies sold",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/007-first-light-reaches-over-5-million-copies-sold",
+        "at": "2026-12-15T16:31:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 판매량 달성 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Opinion: Why it's hard to estimate Grand Theft Auto VI's budget",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/opinion-why-it-s-hard-to-estimate-the-budget-of-grand-theft-auto-vi",
+        "at": "2026-12-15T15:11:02+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 개발 예산 추정에 대한 의견성 기사입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Power Rangers: Battle for the Grid developer nWay is shutting down",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/power-rangers-battle-for-the-grid-developer-nway-shutting-down",
+        "at": "2026-12-14T16:31:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "스튜디오 폐업 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "I Love APL and Tacit Programming [video]",
+        "source": "Hacker News",
+        "url": "https://www.youtube.com/watch?v=qE5JRyqj7Ck",
+        "at": "2026-12-15T12:00:26+00:00",
+        "stage": "1차 라벨",
+        "reason": "프로그래밍 언어 패러다임에 관한 일반적인 기술 글입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Epic Games set to ban AI training on its products in ironic twist",
+        "source": "Hacker News",
+        "url": "https://www.polygon.com/epic-games-terms-of-service-update-ai-training/",
+        "at": "2026-12-21T01:31:50+00:00",
+        "stage": "1차 라벨",
+        "reason": "에픽게임즈의 정책 변화를 다루지만 구체적인 엔진 기능 변경점과는 거리가 멉니다.",
+        "category": "플랫폼·정책",
+        "score": 1
+      },
+      {
+        "title": "December Epic learning content: Unreal Canvas, Gaussian splats, and more",
+        "source": "UE 공식 뉴스",
+        "url": "https://www.unrealengine.com/learning/december-epic-learning-content-unreal-canvas-gaussian-splats-and-more",
+        "at": "2026-12-18T00:00:00+00:00",
+        "stage": "2차 비교",
+        "reason": "December Epic learning content 소식은 「Creating a 3D Model with Unreal Canvas i」인 Unreal Canvas 관련 영상과 중복되는 내용을 포함하고 있어 제외했습니다.",
+        "category": "엔진",
+        "score": 2
+      },
+      {
+        "title": "Creating a Character Sheet with Unreal Canvas in UE 5.9",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=aP0Ec34x4QE",
+        "at": "2026-12-15T17:34:17+00:00",
+        "stage": "2차 비교",
+        "reason": "Creating a Character Sheet with Unreal Canvas 영상은 아트 및 에셋 제작 비중이 높아 클라이언트 개발자의 직접적인 작업 방식 변경과는 거리가 있습니다.",
+        "category": "엔진",
+        "score": 2
+      }
+    ]
+  },
+  "report": [
+    {
+      "title": "Creating a 3D Model with Unreal Canvas in UE 5.9",
+      "source": "UE 유튜브",
+      "url": "https://www.youtube.com/watch?v=HWGwg49i6Vk",
+      "at": "2026-12-18T21:26:43+00:00",
+      "status": "drafted",
+      "evidence_note": "받은 소개 글만 사용",
+      "draft": {
+        "headline": "UE 5.9 Unreal Canvas 3D 모델 생성 소개",
+        "summary": "Unreal Engine 5.9에 도입된 experimental 기능인 Unreal Canvas를 사용해 이미지로부터 3D static mesh를 생성하는 방법을 시연합니다.",
+        "impact": "AI와 연동하여 프롬프트와 이미지로 콘텐츠 및 3D 에셋을 생성하는 신규 기능을 워크플로우에 도입할 수 있는지 검토해 볼 수 있습니다.",
+        "action": "Unreal Canvas 공식 문서를 확인해 기능 세부 내용을 파악해 보세요.",
+        "facts": [
+          "5.9",
+          "2026-12-19"
+        ],
+        "evidence": [
+          "This video demonstrates how to generate a 3D static mesh from an image using Unreal Canvas.",
+          "Unreal Canvas is a feature introduced in Unreal Engine 5.9 that enables you and AI agents to create content together, generating concept art, images, 3D meshes, and video from a prompt with your own API keys and whichever service you choose."
+        ]
+      },
+      "korean_ratio": 0.86
+    },
+    {
+      "title": "Nintendo appears to update eShop guidelines to ban low-effort copycat games",
+      "source": "Game Developer",
+      "url": "https://www.gamedeveloper.com/console/nintendo-appears-to-update-eshop-guidelines-to-bar-extremely-low-effort-games",
+      "at": "2026-12-14T14:57:15+00:00",
+      "status": "drafted",
+      "evidence_note": "원문 안 가져옴: robots.txt가 AI 수집기를 차단 (GPTBot, ClaudeBot, CCBot 등)",
+      "draft": {
+        "headline": "Nintendo, 저품질 복제 게임 차단 위해 eShop 가이드라인 개정 움직임",
+        "summary": "Nintendo가 충분한 검토와 품질 관리의 부족을 겪는 저품질 게임들을 단속하기 위해 eShop 가이드라인을 업데이트하는 것으로 보입니다.",
+        "impact": "닌텐도 플랫폼으로 게임을 출시하는 개발자는 향후 품질 관리 및 검수 기준 강화에 주의를 기울여야 합니다.",
+        "action": "향후 발표되는 닌텐도 eShop의 관련 가이드라인 및 정책 변경 사항을 확인해 보세요.",
+        "facts": [
+          "2026-12-14"
+        ],
+        "evidence": [
+          "Nintendo appears to update eShop guidelines to ban low-effort copycat games",
+          "Nintendo is cracking down on low-quality games that suffer from 'an apparent lack of sufficient review and quality control.'"
+        ]
+      },
+      "korean_ratio": 0.94
+    },
+    {
+      "title": "Give yourself a game security primer with GDC's anti-cheat report",
+      "source": "Game Developer",
+      "url": "https://www.gamedeveloper.com/programming/give-yourself-a-game-security-primer-with-gdc-s-anti-cheat-report",
+      "at": "2026-12-18T16:03:06+00:00",
+      "status": "drafted",
+      "evidence_note": "원문 안 가져옴: robots.txt가 AI 수집기를 차단 (GPTBot, ClaudeBot, CCBot 등)",
+      "draft": {
+        "headline": "GDC 안티치트 보고서로 게임 보안 살펴보기",
+        "summary": "GDC의 새로운 보고서는 해커와 치트 사용자에 맞서는 최전선의 스튜디오와 퍼블리셔들의 인사이트를 공유합니다.",
+        "impact": "언리얼 엔진 클라이언트 개발자로서 최신 보안 동향과 안티치트 인사이트를 파악하는 데 참고할 수 있습니다.",
+        "action": "GDC 안티치트 보고서를 확인해 보세요.",
+        "facts": [
+          "2026-12-19"
+        ],
+        "evidence": [
+          "Give yourself a game security primer with GDC's anti-cheat report",
+          "GDC's new report shares insights from studios and publishers on the front lines of combatting hackers and cheaters."
+        ]
+      },
+      "korean_ratio": 1.0
+    }
+  ],
+  "verify": [
+    {
+      "title": "Creating a 3D Model with Unreal Canvas in UE 5.9",
+      "source": "UE 유튜브",
+      "url": "https://www.youtube.com/watch?v=HWGwg49i6Vk",
+      "at": "2026-12-18T21:26:43+00:00",
+      "verdict": "pass",
+      "problems": []
+    },
+    {
+      "title": "Nintendo appears to update eShop guidelines to ban low-effort copycat games",
+      "source": "Game Developer",
+      "url": "https://www.gamedeveloper.com/console/nintendo-appears-to-update-eshop-guidelines-to-bar-extremely-low-effort-games",
+      "at": "2026-12-14T14:57:15+00:00",
+      "verdict": "pass",
+      "problems": []
+    },
+    {
+      "title": "Give yourself a game security primer with GDC's anti-cheat report",
+      "source": "Game Developer",
+      "url": "https://www.gamedeveloper.com/programming/give-yourself-a-game-security-primer-with-gdc-s-anti-cheat-report",
+      "at": "2026-12-18T16:03:06+00:00",
+      "verdict": "pass",
+      "problems": []
+    }
+  ],
+  "publish": {
+    "dry_run": false,
+    "messages": [
+      {
+        "username": "언리얼 주간 브리핑",
+        "embeds": [
+          {
+            "title": "🎮 언리얼 개발자 주간 브리핑 · 2026-12-21",
+            "description": "후보 32건 중 **3건**을 골라 요약했습니다.\n요약은 AI가 쓰고 자동 검수를 거쳤습니다. 자세한 내용은 원문 링크를 확인하세요.",
+            "color": 3224376
+          },
+          {
+            "title": "UE 5.9 Unreal Canvas 3D 모델 생성 소개",
+            "url": "https://www.youtube.com/watch?v=HWGwg49i6Vk",
+            "description": "Unreal Engine 5.9에 도입된 experimental 기능인 Unreal Canvas를 사용해 이미지로부터 3D static mesh를 생성하는 방법을 시연합니다.\n\n💡 **영향** AI와 연동하여 프롬프트와 이미지로 콘텐츠 및 3D 에셋을 생성하는 신규 기능을 워크플로우에 도입할 수 있는지 검토해 볼 수 있습니다.\n✅ **이번 주 할 일** Unreal Canvas 공식 문서를 확인해 기능 세부 내용을 파악해 보세요.",
+            "color": 948990,
+            "footer": {
+              "text": "UE 유튜브 · 2026-12-19 · 엔진"
+            }
+          },
+          {
+            "title": "Nintendo, 저품질 복제 게임 차단 위해 eShop 가이드라인 개정 움직임",
+            "url": "https://www.gamedeveloper.com/console/nintendo-appears-to-update-eshop-guidelines-to-bar-extremely-low-effort-games",
+            "description": "Nintendo가 충분한 검토와 품질 관리의 부족을 겪는 저품질 게임들을 단속하기 위해 eShop 가이드라인을 업데이트하는 것으로 보입니다.\n\n💡 **영향** 닌텐도 플랫폼으로 게임을 출시하는 개발자는 향후 품질 관리 및 검수 기준 강화에 주의를 기울여야 합니다.\n✅ **이번 주 할 일** 향후 발표되는 닌텐도 eShop의 관련 가이드라인 및 정책 변경 사항을 확인해 보세요.",
+            "color": 13801762,
+            "footer": {
+              "text": "Game Developer · 2026-12-14 · 플랫폼·정책"
+            }
+          },
+          {
+            "title": "GDC 안티치트 보고서로 게임 보안 살펴보기",
+            "url": "https://www.gamedeveloper.com/programming/give-yourself-a-game-security-primer-with-gdc-s-anti-cheat-report",
+            "description": "GDC의 새로운 보고서는 해커와 치트 사용자에 맞서는 최전선의 스튜디오와 퍼블리셔들의 인사이트를 공유합니다.\n\n💡 **영향** 언리얼 엔진 클라이언트 개발자로서 최신 보안 동향과 안티치트 인사이트를 파악하는 데 참고할 수 있습니다.\n✅ **이번 주 할 일** GDC 안티치트 보고서를 확인해 보세요.",
+            "color": 3055683,
+            "footer": {
+              "text": "Game Developer · 2026-12-19 · 도구"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      }
+    ],
+    "sent_ids": [
+      "1584408543321268379"
+    ]
+  }
+}

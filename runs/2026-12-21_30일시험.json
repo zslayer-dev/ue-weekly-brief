@@ -1,0 +1,1013 @@
+{
+  "select": {
+    "criteria": "독자: 언리얼 엔진(C++)으로 일하는 게임 클라이언트 개발자.\n고를 것: 독자가 이번 주에 직접 검토하거나, 업데이트하거나, 작업 방식을 바꿀 이유가 생기는 소식.\n- 우선: 엔진·도구·라이브러리의 새 버전과 변경점, 성능·빌드·디버깅에 영향을 주는 변화, 플랫폼·스토어 규정 변화, 구현 방법을 구체적으로 다룬 기술 사례\n- 제외: 투자·인수·인사·노조·실적 같은 회사 소식, 게임 출시·판매 소식, 행사 일정·발표 모집, 아트 전용 내용, 포트나이트 제작(UEFN·Verse) 전용 내용",
+    "candidates": 81,
+    "passed_label": 18,
+    "picked": [
+      {
+        "title": "Unreal Engine 5.9 Released",
+        "source": "UE 공식 뉴스",
+        "url": "https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274",
+        "at": "2026-12-10T17:31:58+00:00",
+        "category": "엔진",
+        "score": 3,
+        "event": "Unreal Engine 5.9 Released",
+        "reason": "언리얼 엔진의 최신 메이저 버전 출시 소식으로, 클라이언트 개발자의 워크플로우와 엔진 기능 전반에 가장 직접적인 영향을 미칩니다."
+      },
+      {
+        "title": "What’s changing in the Unreal Engine EULA with 5.9",
+        "source": "UE 공식 뉴스",
+        "url": "https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9",
+        "at": "2026-12-10T00:00:00+00:00",
+        "category": "플랫폼·정책",
+        "score": 2,
+        "event": "What’s changing in the Unreal Engine EULA with 5.9",
+        "reason": "엔진 버전 업데이트에 따라 라이선스 및 사용 규정이 변경되어 프로젝트 진행 시 반드시 확인하고 대응해야 합니다."
+      },
+      {
+        "title": "DirectXShaderCompiler v1.10.2611 릴리스: DX Compiler Release for November 2026",
+        "source": "GitHub 릴리스",
+        "url": "https://github.com/microsoft/DirectXShaderCompiler/releases/tag/v1.10.2611",
+        "at": "2026-12-02T18:01:22+00:00",
+        "category": "도구",
+        "score": 3,
+        "event": "DirectXShaderCompiler v1.10.2611 릴리스",
+        "reason": "그래픽스 및 셰이더 개발에 필수적인 DXC의 최신 버전으로 Shader Model 6.10 정식 지원 등 렌더링 작업에 중요한 변화가 포함되어 있습니다."
+      },
+      {
+        "title": "imgui v1.93.1 릴리스: v1.93.1",
+        "source": "GitHub 릴리스",
+        "url": "https://github.com/ocornut/imgui/releases/tag/v1.93.1",
+        "at": "2026-11-26T14:55:40+00:00",
+        "category": "라이브러리",
+        "score": 2,
+        "event": "imgui v1.93.1 릴리스",
+        "reason": "게임 클라이언트 개발에서 디버깅 툴과 인게임 UI 구현에 널리 쓰이는 Dear ImGui 라이브러리의 최신 변경 사항을 확인할 수 있습니다."
+      },
+      {
+        "title": "Epic Games no longer plans to include Blueprints or Actor Gameplay Framework in Unreal Engine 6",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/programming/unreal-engine-6-to-remove-blueprints-and-actor-gameplay-framework-from-the-beginning",
+        "at": "2026-11-23T19:50:33+00:00",
+        "category": "엔진",
+        "score": 3,
+        "event": "Epic Games no longer plans to include Blueprints or Actor Gameplay Framework in Unreal Engine 6",
+        "reason": "차세대 언리얼 엔진 6의 핵심 아키텍처 방향성과 장기적인 개발 방식 변화를 미리 파악할 수 있는 중요한 소식입니다."
+      }
+    ],
+    "rejected": [
+      {
+        "title": "On, Dasher! Inside Brown Bag Films’ all-in Unreal Engine pipeline",
+        "source": "UE 공식 뉴스",
+        "url": "https://www.unrealengine.com/spotlights/on-dasher-inside-brown-bag-films-all-in-unreal-engine-pipeline",
+        "at": "2026-12-18T00:00:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "실제 애니메이션 제작 파이프라인 적용 사례이나 클라이언트 프로그래머 직무와의 직접적인 연관성은 낮습니다.",
+        "category": "기술 사례",
+        "score": 1
+      },
+      {
+        "title": "Unreal Fest Returns to Seattle in June 2027: Call for Proposals Now Open",
+        "source": "UE 공식 뉴스",
+        "url": "https://www.unrealengine.com/events/apply-to-present-at-unreal-fest-seattle-2027",
+        "at": "2026-12-17T00:00:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "행사 발표자 모집 공고이므로 개발 업무와 무관합니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Learn face rigging in Unreal Engine with the Face Rig Workshop",
+        "source": "UE 공식 뉴스",
+        "url": "https://www.unrealengine.com/learning/learn-face-rigging-in-unreal-engine-with-the-face-rig-workshop",
+        "at": "2026-12-15T00:00:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "페이스 리깅 워크샵 정보이나 아티스트 영역에 가까워 관련도가 낮습니다.",
+        "category": "엔진",
+        "score": 1
+      },
+      {
+        "title": "A Deep Dive into Verse, the New Verse VM, and Predicts | Creating in Fortnite",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=Gowd0we_TEE",
+        "at": "2026-12-18T22:40:21+00:00",
+        "stage": "1차 라벨",
+        "reason": "포트나이트 및 UEFN 전용 내용이므로 일반 게임 클라이언트 개발자에게는 무관합니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Creating a 3D Model with Unreal Canvas in UE 5.9",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=HWGwg49i6Vk",
+        "at": "2026-12-18T21:26:43+00:00",
+        "stage": "1차 라벨",
+        "reason": "포트나이트 제작 전용 내용이므로 업무와 관련이 없습니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Verse Loops, For & Case Expressions Explained",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=gaJr5kEMD8U",
+        "at": "2026-12-18T19:00:23+00:00",
+        "stage": "1차 라벨",
+        "reason": "포트나이트 UEFN 스크립트 관련 내용으로 제외 대상입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "On, Dasher! Inside Brown Bag Films’ all-in Unreal Engine pipeline",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=-Bh2oy_v2Ok",
+        "at": "2026-12-18T16:01:28+00:00",
+        "stage": "1차 라벨",
+        "reason": "애니메이션 제작 파이프라인 인터뷰 영상으로 개발 업무와 거리가 있습니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Unreal Engine Gold Service Partner Sizzle Reel",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=prOV5z_0uGw",
+        "at": "2026-12-17T19:00:04+00:00",
+        "stage": "1차 라벨",
+        "reason": "파트너사 소개 영상이므로 기술적 검토 대상이 아닙니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Highlights from the Unreal Engine Face Rig Workshop",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=1_dqj2t_n6c",
+        "at": "2026-12-15T19:28:11+00:00",
+        "stage": "1차 라벨",
+        "reason": "아트 및 페이스 리깅 결과물 소개로 개발자에게는 무관합니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Creating a Character Sheet with Unreal Canvas in UE 5.9",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=aP0Ec34x4QE",
+        "at": "2026-12-15T17:34:17+00:00",
+        "stage": "1차 라벨",
+        "reason": "포트나이트 제작 및 에셋 생성 관련 내용으로 업무 관련성이 낮습니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Year in Review 2026 | Inside Unreal",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=l0O31HLOTM0",
+        "at": "2026-12-10T20:28:13+00:00",
+        "stage": "1차 라벨",
+        "reason": "지난 한 해 동안의 엔진 마일스톤을 돌아보는 총결산 영상입니다.",
+        "category": "엔진",
+        "score": 1
+      },
+      {
+        "title": "Jumpstart In-Island Transactions with Shop and Pass Templates for UEFN | Creating in Fortnite",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=VxwBpkGdm_Q",
+        "at": "2026-12-07T20:58:17+00:00",
+        "stage": "1차 라벨",
+        "reason": "포트나이트 UEFN 전용 기능 템플릿 소개이므로 제외됩니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "007 First Light sequel announced in conjunction with Amazon MGM",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/007-first-light-sequel-announced-in-conjunction-with-amazon-mgm",
+        "at": "2026-12-18T19:30:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 출시 및 후속작 발표 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Sony CEO says the company is not rushing its next-generation consoles",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/sony-ceo-says-the-company-is-not-rushing-to-next-generation",
+        "at": "2026-12-18T18:42:07+00:00",
+        "stage": "1차 라벨",
+        "reason": "하드웨어 및 콘솔 기기 전략 관련 회사 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "'It's fine if they all leave:' RGG studio head dismisses growing female fanbase in livestream appearance",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/marketing/-it-s-fine-if-they-all-leave-rgg-studio-head-dismisses-growing-female-fanbase-in-livestream-appearance",
+        "at": "2026-12-18T16:45:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "개발사 스튜디오 관련 인물 발언 뉴스입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Head of Halo Studios Pierre Hintze is departing the company",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/console/report-head-of-halo-studios-pierre-hintze-is-departing-the-company",
+        "at": "2026-12-17T19:45:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "임원 퇴사 및 인사 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Myst creator Rand Miller retires, Cyan Worlds taps new CEO",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/myst-creator-rand-miller-retires-cyan-worlds-taps-new-ceo",
+        "at": "2026-12-17T19:01:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "경영진 은퇴 및 인사 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "GameMaker restructures, lays off undisclosed number of staff",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/gamemaker-restructures-lays-off-undisclosed-number-of-staff",
+        "at": "2026-12-17T17:31:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "회사 구조조정 및 인사이동 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Blackbird Interactive unionizes with CWA Canada",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/pc/blackbird-interactive-unionizes-with-cwa-canada",
+        "at": "2026-12-17T16:08:39+00:00",
+        "stage": "1차 라벨",
+        "reason": "노조 결성 관련 회사 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Panic lowers price of Playdate to $199",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/console/panic-lowers-price-of-playdate-to-199",
+        "at": "2026-12-16T21:15:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "콘솔 기기 가격 인하 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Report: Don't Nod's Lost Records: Bloom and Rage is being adapted for TV",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/report-don-t-nod-s-lost-records-gets-a-tv-series-adaptation",
+        "at": "2026-12-16T20:10:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 IP의 영상화(TV 드라마) 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Report: The Game Awards asked for cash to keep leaked Star Wars remake trailer in broadcast",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/pc/report-after-leak-a-star-wars-remake-trailer-nearly-got-bumped-from-the-game-awards",
+        "at": "2026-12-16T19:01:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 어워드 방송 관련 해프닝 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "1047 Games shares candid postmortem of Splitgate, Empulse struggles",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/splitgate-developers-1047-games-reveal-they-are-still-around-in-postmortem-assessment",
+        "at": "2026-12-16T18:15:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 개발 포스트모템이지만 기술적 구현 내용보다는 스튜디오 상황에 가깝습니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Savvy Games Group and Electronic Arts officially merge, with Andrew Wilson as CEO",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/saudi-arabia-s-public-investment-fund-officially-merges-savvy-games-group-with-electronic-arts",
+        "at": "2026-12-16T17:09:02+00:00",
+        "stage": "1차 라벨",
+        "reason": "기업 간 합병 및 인수 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "'If you’re a minority or a woman, they've got chainsaws out' Saros lead actor says harassment may halt his work in games",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/console/saros-actor-rahul-kohli-suggests-he-may-never-act-in-video-games-again-if-you-re-a-minority-or-a-woman-they-ve-got-chainsaws-out-",
+        "at": "2026-12-15T19:10:07+00:00",
+        "stage": "1차 라벨",
+        "reason": "배우 관련 논란 및 커뮤니티 반응 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Obituary: Game accessibility advocate Thomas Westin passes away",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/design/obituary-game-accessibility-advocate-thomas-westin-passes-away",
+        "at": "2026-12-15T18:28:46+00:00",
+        "stage": "1차 라벨",
+        "reason": "업계 인물 부고 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "007 First Light reaches over 5 million copies sold",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/007-first-light-reaches-over-5-million-copies-sold",
+        "at": "2026-12-15T16:31:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 판매량 달성 소식입니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Opinion: Why it's hard to estimate Grand Theft Auto VI's budget",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/opinion-why-it-s-hard-to-estimate-the-budget-of-grand-theft-auto-vi",
+        "at": "2026-12-15T15:11:02+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 예산 추정에 대한 의견 글이므로 개발자의 실무와 관련이 없다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Power Rangers: Battle for the Grid developer nWay is shutting down",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/power-rangers-battle-for-the-grid-developer-nway-shutting-down",
+        "at": "2026-12-14T16:31:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "개발사 폐업 소식으로 엔진이나 기술적용에 영향이 없다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Nintendo appears to update eShop guidelines to ban low-effort copycat games",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/console/nintendo-appears-to-update-eshop-guidelines-to-bar-extremely-low-effort-games",
+        "at": "2026-12-14T14:57:15+00:00",
+        "stage": "1차 라벨",
+        "reason": "콘솔 스토어 정책 변화이나 직접적인 기술적 변경사항은 아니다.",
+        "category": "플랫폼·정책",
+        "score": 1
+      },
+      {
+        "title": "Multiple devs call for free Palestine at Game Awards, bucking years-long trend",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/multiple-devs-call-for-free-palestine-at-game-awards-bucking-years-long-trend",
+        "at": "2026-12-11T20:01:47+00:00",
+        "stage": "1차 라벨",
+        "reason": "시상식 관련 사회적 이슈이므로 개발 업무와 무관하다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Grand Theft Auto VI dominates the 2026 Game Awards",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/console/untitled",
+        "at": "2026-12-11T16:52:12+00:00",
+        "stage": "1차 라벨",
+        "reason": "특정 게임의 수상 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "End-of-year reflections on 2026, ft. Mark DeLoura",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/end-of-year-reflections-on-2026-ft-mark-deloura",
+        "at": "2026-12-11T15:30:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "연말 회고 인터뷰 기사이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "The ESA calls for a US video game tax credit",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/the-esa-seeks-a-u-s-video-game-tax-credit",
+        "at": "2026-12-10T20:03:24+00:00",
+        "stage": "1차 라벨",
+        "reason": "산업 세제 혜택에 대한 로비 활동 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Tencent injects Ubisoft with a near-$500 million shot in the arm",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/tencent-infuses-ubisoft-with-nearly-500-million",
+        "at": "2026-12-10T16:07:27+00:00",
+        "stage": "1차 라벨",
+        "reason": "기업 투자 및 구조조정 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Report: Saudi Private Investment Fund seeks to merge Electronic Arts with Savvy Games Group",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/report-saudi-private-investment-fund-seeks-to-merge-electronic-arts-with-savvy-games-group",
+        "at": "2026-12-09T18:41:15+00:00",
+        "stage": "1차 라벨",
+        "reason": "기업 인수합병 관련 루머이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Obituary: LucasArts veteran Hal Barwood has passed away at 86",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/design/obituary-lucasarts-veteran-hal-barwood-has-passed-away-at-86",
+        "at": "2026-12-09T15:29:36+00:00",
+        "stage": "1차 라벨",
+        "reason": "인물 부고 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Biddy Blas rides high in Grand Theft Auto VI-heavy BAFTA nominations",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/biddy-blas-rides-high-in-grand-theft-auto-vi-heavy-bafta-nominations",
+        "at": "2026-12-08T21:42:35+00:00",
+        "stage": "1차 라벨",
+        "reason": "시상식 후보작 선정 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Camouflaj rises from the ashes after near-shutdown at Meta",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/extended-reality/camouflaj-rises-from-the-ashes-after-near-shutdown-at-meta",
+        "at": "2026-12-08T19:25:48+00:00",
+        "stage": "1차 라벨",
+        "reason": "개발사의 부활과 관련된 기업 뉴스이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Ubisoft developers sneak anti-AI message into new Rayman title",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/pc/ubisoft-developers-sneak-anti-ai-message-into-new-rayman-title",
+        "at": "2026-12-08T19:16:10+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 내 이스터에그에 관한 가십성 기사이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Blizzard vet Rob Pardo's studio announces shutdown eleven days after game launch",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/pc/blizzard-vet-rob-pardo-s-studio-announces-shutdown-eleven-days-after-game-launch",
+        "at": "2026-12-08T16:23:45+00:00",
+        "stage": "1차 라벨",
+        "reason": "개발사 폐업 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Developers using Godot Engine can now port to console without going through W4 Games",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/programming/godot-foundation-can-now-do-console-porting-without-going-through-w4",
+        "at": "2026-12-04T18:09:10+00:00",
+        "stage": "1차 라벨",
+        "reason": "고도 엔진 관련 소식으로 언리얼 엔진 개발자에게는 직접 관련이 없다.",
+        "category": "도구",
+        "score": 1
+      },
+      {
+        "title": "PlayerUnknown Productions, from PUBG: Battlegrounds creator Brendan Greene, files for bankruptcy",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/playerunknown-productions-from-pubg-creator-brendan-greene-files-for-bankruptcy",
+        "at": "2026-12-04T17:00:06+00:00",
+        "stage": "1차 라벨",
+        "reason": "개발사 파산 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Activision acquires Methodical Games to develop next Halo title",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/activision-acquires-methodical-games-to-develop-next-halo-title",
+        "at": "2026-12-03T20:30:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "스튜디오 인수 및 프로젝트 개발 착수 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Activision QA testers win a victory with a ratified union contract",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/production/activision-qa-testers-win-a-victory-with-a-ratified-union-contract",
+        "at": "2026-12-03T19:30:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "QA 노동조합 계약 체결 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Xbox outlines new developer initiatives, including an overhauled review process",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/console/xbox-outlines-new-developer-initiatives-including-an-overhauled-review-process",
+        "at": "2026-12-03T16:33:29+00:00",
+        "stage": "1차 라벨",
+        "reason": "Xbox의 개발자 파이프라인 및 검토 프로세스 개편 소식이다.",
+        "category": "플랫폼·정책",
+        "score": 1
+      },
+      {
+        "title": "Google unveils new AI game dev tool called Pillowfort",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/pc/google-unveils-another-experimental-ai-game-dev-tool-called-pillowfort",
+        "at": "2026-12-03T15:55:13+00:00",
+        "stage": "1차 라벨",
+        "reason": "구글의 AI 게임 제작 툴 공개 소식이나 현재 실무 적용성은 미지수이다.",
+        "category": "도구",
+        "score": 1
+      },
+      {
+        "title": "Undead Labs links up with Star Wars: Galactic Racer publisher Secret Mode to release State of Decay 3",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/state-of-decay-3-links-up-with-star-wars-galactic-racer-publisher-secret-mode",
+        "at": "2026-12-02T19:13:27+00:00",
+        "stage": "1차 라벨",
+        "reason": "퍼블리셔 변경 및 출시일 관련 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "MindsEye developer Build a Rocket Boy reportedly suing YouTuber for alleged sabotage",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/pc/mindseye-developer-build-a-rocket-boy-reportedly-suing-youtuber-for-alleged-sabotage",
+        "at": "2026-12-02T17:07:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "법적 분쟁에 관한 가십성 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Report: Xbox is close to finalizing a sale of Arkane Lyon",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/report-a-mysterious-buyer-is-set-to-acquire-arkane-lyon-from-xbox",
+        "at": "2026-12-01T21:13:48+00:00",
+        "stage": "1차 라벨",
+        "reason": "스튜디오 매각 관련 보도이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Blizzard establishes a team dedicated to managing older titles",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/production/blizzard-establishes-a-team-dedicated-to-managing-older-titles",
+        "at": "2026-12-01T20:15:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "기업 내부 조직 신설 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Grand Theft Auto VI soundtrack hits number one on the Billboard top 100, a game industry first",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/audio/grand-theft-auto-vi-the-album-debuts-at-number-one-on-the-billboard-top-200-the-first-video-game-soundtrack-to-ever-do-so",
+        "at": "2026-12-01T18:31:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 사운드트랙 순위 기록 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Valve cancels upcoming Steam Next Fest, promises submission improvements after flood of AI-made games",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/pc/valve-cancels-february-2027-steam-next-fest-to-make-improvements",
+        "at": "2026-12-01T16:01:14+00:00",
+        "stage": "1차 라벨",
+        "reason": "스팀 이벤트 취소 및 플랫폼 정책 대응에 관한 소식이다.",
+        "category": "플랫폼·정책",
+        "score": 1
+      },
+      {
+        "title": "Behind DromEd and ShockEd: The tools that made Thief and System Shock",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/programming/behind-dromed-and-shocked-the-tools-that-made-thief-and-system-shock",
+        "at": "2026-12-01T15:08:23+00:00",
+        "stage": "1차 라벨",
+        "reason": "과거 레거시 엔진의 역사에 대한 회고이다.",
+        "category": "기술 사례",
+        "score": 1
+      },
+      {
+        "title": "Tencent-owned Yager files for insolvency after over a decade of tumultuous projects",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/german-studio-yager-files-for-bankruptcy-after-a-quarter-century",
+        "at": "2026-11-30T19:15:00+00:00",
+        "stage": "1차 라벨",
+        "reason": "개발사 파산 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Rockstar employees share thoughts on unsuccessful union recognition vote",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/rockstar-employees-vote-against-union-recognition-with-arguments-on-both-sides",
+        "at": "2026-11-30T16:55:06+00:00",
+        "stage": "1차 라벨",
+        "reason": "노동조합 투표 관련 직원들의 의견 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Opinion: Grand Theft Auto VI and World of Warcraft: Forever show that mundanity is having a moment",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/design/grand-theft-auto-vi-and-world-of-warcraft-forever-show-that-mundanity-is-having-a-moment",
+        "at": "2026-11-24T15:42:06+00:00",
+        "stage": "1차 라벨",
+        "reason": "게임 트렌드에 대한 평론 글이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Nvidia reinstates Jensen Huang as CEO weeks after his resignation",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/business/nvidia-reinstates-jensen-huang-as-ceo",
+        "at": "2026-11-23T21:07:02+00:00",
+        "stage": "1차 라벨",
+        "reason": "엔비디아 CEO 복귀 소식으로 개발 실무와는 직접적 영향이 적다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "I Love APL and Tacit Programming [video]",
+        "source": "Hacker News",
+        "url": "https://www.youtube.com/watch?v=qE5JRyqj7Ck",
+        "at": "2026-12-15T12:00:26+00:00",
+        "stage": "1차 라벨",
+        "reason": "프로그래밍 언어 및 패러다임 관련 일반 개발 글이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Historic England's Vanishing Archive",
+        "source": "Hacker News",
+        "url": "https://www.sarsen.org/2026/09/historic-englands-photos-didnt-vanish.html",
+        "at": "2026-12-12T23:22:19+00:00",
+        "stage": "1차 라벨",
+        "reason": "역사 아카이브 관련 일반 웹사이트 소식이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Ask HN: Feeling impostor syndrome as an agent-era software engineer?",
+        "source": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=50848785",
+        "at": "2026-12-11T05:00:14+00:00",
+        "stage": "1차 라벨",
+        "reason": "AI 시대 소프트웨어 엔지니어의 심리적 고충을 다룬 커뮤니티 글이다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "Epic Games set to ban AI training on its products in ironic twist",
+        "source": "Hacker News",
+        "url": "https://www.polygon.com/epic-games-terms-of-service-update-ai-training/",
+        "at": "2026-12-21T01:31:50+00:00",
+        "stage": "1차 라벨",
+        "reason": "에픽게임즈의 제품 내 AI 학습 금지 정책 관련 소식이다.",
+        "category": "플랫폼·정책",
+        "score": 1
+      },
+      {
+        "title": "Fortnite is now available on Linux",
+        "source": "Hacker News",
+        "url": "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta",
+        "at": "2026-12-02T14:41:45+00:00",
+        "stage": "1차 라벨",
+        "reason": "포트나이트 제작 전용 내용 및 플랫폼 출시 소식은 언리얼 엔진 C++ 개발자의 직접적인 업무 범위에서 제외됩니다.",
+        "category": "관심 밖",
+        "score": 0
+      },
+      {
+        "title": "December Epic learning content: Unreal Canvas, Gaussian splats, and more",
+        "source": "UE 공식 뉴스",
+        "url": "https://www.unrealengine.com/learning/december-epic-learning-content-unreal-canvas-gaussian-splats-and-more",
+        "at": "2026-12-18T00:00:00+00:00",
+        "stage": "2차 비교",
+        "reason": "Unreal Engine 5.9 출시와 관련된 학습 콘텐츠 소개이므로 메인 릴리스 소식으로 갈음합니다.",
+        "category": "엔진",
+        "score": 2
+      },
+      {
+        "title": "MetaHuman 5.9 Released!",
+        "source": "UE 공식 뉴스",
+        "url": "https://forums.unrealengine.com/t/metahuman-5-9-released/2880278",
+        "at": "2026-12-10T17:45:40+00:00",
+        "stage": "2차 비교",
+        "reason": "MetaHuman 5.9 릴리스 소식이나 아티스트 영역에 더 가깝고 클라이언트 개발자에게는 직접적인 엔진 핵심 변경점보다 우선순위가 낮습니다.",
+        "category": "엔진",
+        "score": 2
+      },
+      {
+        "title": "Unreal Engine 5.9 is now available",
+        "source": "UE 공식 뉴스",
+        "url": "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available",
+        "at": "2026-12-10T00:00:00+00:00",
+        "stage": "2차 비교",
+        "reason": "Unreal Engine 5.9 출시를 다룬 다른 공식 뉴스 기사로 중복된 사건입니다.",
+        "category": "엔진",
+        "score": 3
+      },
+      {
+        "title": "How we shipped Unreal Engine 5.9 for the web with an agent swarm",
+        "source": "UE 공식 뉴스",
+        "url": "https://www.unrealengine.com/news/how-we-shipped-unreal-engine-5-9-for-the-web-with-an-agent-swarm",
+        "at": "2026-12-09T00:00:00+00:00",
+        "stage": "2차 비교",
+        "reason": "엔진 웹 타겟 빌드 과정의 엔지니어링 후기로, 일반적인 C++ 클라이언트 개발자의 직접적인 작업 방식 변화와는 거리가 있습니다.",
+        "category": "기술 사례",
+        "score": 3
+      },
+      {
+        "title": "Generating Images Using Unreal Canvas in UE 5.9",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=VsIk_FBVLTU",
+        "at": "2026-12-10T17:26:54+00:00",
+        "stage": "2차 비교",
+        "reason": "Unreal Canvas 기능에 대한 유튜브 튜토리얼로, 메인 릴리스 및 관련 공지로 충분합니다.",
+        "category": "엔진",
+        "score": 2
+      },
+      {
+        "title": "An Introduction to Unreal Canvas in UE 5.9",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=3RhNOIxbehg",
+        "at": "2026-12-10T17:26:53+00:00",
+        "stage": "2차 비교",
+        "reason": "Unreal Canvas 소개 영상으로 릴리스 내용과 중복됩니다.",
+        "category": "엔진",
+        "score": 2
+      },
+      {
+        "title": "Restyling the viewport Using Unreal Canvas in UE 5.9",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=DdRJ-iI-5Pg",
+        "at": "2026-12-10T17:26:53+00:00",
+        "stage": "2차 비교",
+        "reason": "Unreal Canvas 뷰포트 리스타일링 영상으로 릴리스 내용과 중복됩니다.",
+        "category": "엔진",
+        "score": 2
+      },
+      {
+        "title": "What Is Unreal Canvas?",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=ct6OWEKxANQ",
+        "at": "2026-12-10T17:26:53+00:00",
+        "stage": "2차 비교",
+        "reason": "Unreal Canvas 설명 영상으로 릴리스 내용과 중복됩니다.",
+        "category": "엔진",
+        "score": 2
+      },
+      {
+        "title": "Generating Videos Using Unreal Canvas in UE 5.9",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=e5yClgzJplI",
+        "at": "2026-12-10T17:26:53+00:00",
+        "stage": "2차 비교",
+        "reason": "Unreal Canvas 비디오 생성 튜토리얼 영상으로 릴리스 내용과 중복됩니다.",
+        "category": "엔진",
+        "score": 2
+      },
+      {
+        "title": "Unreal Engine 5.9 Feature Highlights",
+        "source": "UE 유튜브",
+        "url": "https://www.youtube.com/watch?v=x2YWe9HJlOw",
+        "at": "2026-12-10T16:02:59+00:00",
+        "stage": "2차 비교",
+        "reason": "Unreal Engine 5.9 기능 하이라이트 영상으로 정식 릴리스 발표에 포함된 내용입니다.",
+        "category": "엔진",
+        "score": 3
+      },
+      {
+        "title": "Give yourself a game security primer with GDC's anti-cheat report",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/programming/give-yourself-a-game-security-primer-with-gdc-s-anti-cheat-report",
+        "at": "2026-12-18T16:03:06+00:00",
+        "stage": "2차 비교",
+        "reason": "GDC 안티치트 리포트 소식이나 구체적인 구현 기술 사례보다는 개론에 가까워 우선순위가 낮습니다.",
+        "category": "도구",
+        "score": 2
+      },
+      {
+        "title": "How Unreal Engine helped this narrative designer build a strong portfolio piece",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/programming/how-unreal-engine-helped-this-narrative-designer-build-a-strong-portfolio-piece",
+        "at": "2026-12-08T15:00:00+00:00",
+        "stage": "2차 비교",
+        "reason": "내러티브 디자이너의 포트폴리오 빌드 사례로 클라이언트 개발자 검토 대상에서 제외됩니다.",
+        "category": "기술 사례",
+        "score": 2
+      },
+      {
+        "title": "Devs can now utilize the high-end ambient occlusion technique seen in EVE: Frontier",
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/programming/devs-can-now-utilize-high-end-ambient-occlusion-technique-seen-in-eve-frontier",
+        "at": "2026-11-23T15:10:00+00:00",
+        "stage": "2차 비교",
+        "reason": "개인 프로그래밍 프로젝트 및 특정 게임의 앰비언트 오클루전 기술 적용 사례로 일반적인 클라이언트 개발 워크플로우에 미치는 영향이 적습니다.",
+        "category": "라이브러리",
+        "score": 2
+      }
+    ]
+  },
+  "report": [
+    {
+      "title": "Unreal Engine 5.9 Released",
+      "source": "UE 공식 뉴스",
+      "url": "https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274",
+      "at": "2026-12-10T17:31:58+00:00",
+      "status": "drafted",
+      "evidence_note": "받은 소개 글만 사용",
+      "draft": {
+        "headline": "Unreal Engine 5.9 출시",
+        "summary": "Unreal Engine 5.9가 출시되어 확장된 Python 스크립팅으로 작업을 자동화하고, Unreal Assistant와 Unreal MCP를 통해 AI 에이전트를 활용하며, Unreal Canvas에서 에셋을 생성할 수 있습니다.",
+        "impact": "에디터 내 작업 흐름이 확장됨에 따라 클라이언트 개발 및 에셋 제작 파이프라인의 자동화 방식을 재검토할 수 있게 됩니다.",
+        "action": "릴리스 노트에서 Unreal Engine 5.9의 Python 스크립팅 및 AI 에이전트 관련 변경 사항을 확인해 보세요.",
+        "facts": [
+          "5.9",
+          "2026-12-11"
+        ],
+        "evidence": [
+          "Unreal Engine 5.9 Released",
+          "Unreal Engine 5.9 brings more of your workflow into the editor. Automate tasks with expanded Python scripting, work with your preferred AI agent through Unreal Assistant and Unreal MCP, and generate assets in Unreal Canvas."
+        ]
+      },
+      "korean_ratio": 1.0
+    },
+    {
+      "title": "What’s changing in the Unreal Engine EULA with 5.9",
+      "source": "UE 공식 뉴스",
+      "url": "https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9",
+      "at": "2026-12-10T00:00:00+00:00",
+      "status": "drafted",
+      "evidence_note": "받은 소개 글만 사용",
+      "draft": {
+        "headline": "Unreal Engine 5.9 EULA 변경 사항 안내",
+        "summary": "Unreal Engine 5.9는 새로운 End User License Agreement (EULA)와 함께 출시되며, 엔진 사용과 수정 및 변경 사항 공유를 더 쉽게 만드는 것을 목표로 합니다.",
+        "impact": "언리얼 엔진 5.9 도입에 따라 업데이트된 라이선스 정책과 변경 사항을 사전에 파악하여 프로젝트 및 엔진 소스 수정에 대비할 수 있습니다.",
+        "action": "Unreal Engine 5.9 릴리스와 함께 제공되는 새로운 EULA의 구체적인 변경 항목을 확인해 보세요.",
+        "facts": [
+          "5.9",
+          "2026-12-10"
+        ],
+        "evidence": [
+          "Unreal Engine 5.9 ships with a new End User License Agreement (EULA).",
+          "The update is aimed at making it easier to use Unreal Engine, modify it, and share changes."
+        ]
+      },
+      "korean_ratio": 1.0
+    },
+    {
+      "title": "DirectXShaderCompiler v1.10.2611 릴리스: DX Compiler Release for November 2026",
+      "source": "GitHub 릴리스",
+      "url": "https://github.com/microsoft/DirectXShaderCompiler/releases/tag/v1.10.2611",
+      "at": "2026-12-02T18:01:22+00:00",
+      "status": "drafted",
+      "evidence_note": "받은 소개 글만 사용",
+      "draft": {
+        "headline": "DirectXShaderCompiler v1.10.2611 릴리스",
+        "summary": "DirectXShaderCompiler v1.10.2611 버전이 릴리스되었으며 Shader Model 6.10에 대한 프로덕션 지원이 추가되었습니다.",
+        "impact": "언리얼 클라이언트 개발자는 셰이더 컴파일러 업데이트와 관련된 HLSL 언어 변경 사항 및 Shader Model 6.10 지원 여부를 파악해야 합니다.",
+        "action": "릴리스 노트에서 Shader Model 6.10 및 HLSL 언어 변경 사항을 확인하세요.",
+        "facts": [
+          "v1.10.2611",
+          "2026-12-03",
+          "6.10"
+        ],
+        "evidence": [
+          "DirectXShaderCompiler v1.10.2611 릴리스: DX Compiler Release for November 2026",
+          "This release of the DirectX Shader Compiler (DXC) adds production support for Shader Model 6.10, along with various language changes, SPIR-V backend improvements, and bug fixes."
+        ]
+      },
+      "korean_ratio": 1.0
+    },
+    {
+      "title": "imgui v1.93.1 릴리스: v1.93.1",
+      "source": "GitHub 릴리스",
+      "url": "https://github.com/ocornut/imgui/releases/tag/v1.93.1",
+      "at": "2026-11-26T14:55:40+00:00",
+      "status": "drafted",
+      "evidence_note": "받은 소개 글만 사용",
+      "draft": {
+        "headline": "imgui v1.93.1 릴리스",
+        "summary": "imgui v1.93.1 버전이 릴리스되었습니다.",
+        "impact": "언리얼 엔진 프로젝트에서 Dear ImGui를 UI 및 디버깅 툴로 사용하는 클라이언트 개발자는 최신 릴리스 내역을 확인할 수 있습니다.",
+        "action": "릴리스 노트를 확인하여 변경 사항과 기능을 파악해 보세요.",
+        "facts": [
+          "v1.93.1",
+          "2026-11-26"
+        ],
+        "evidence": [
+          "imgui v1.93.1 릴리스: v1.93.1",
+          "## Dear ImGui v1.93.1 🔧"
+        ]
+      },
+      "korean_ratio": 0.89
+    },
+    {
+      "title": "Epic Games no longer plans to include Blueprints or Actor Gameplay Framework in Unreal Engine 6",
+      "source": "Game Developer",
+      "url": "https://www.gamedeveloper.com/programming/unreal-engine-6-to-remove-blueprints-and-actor-gameplay-framework-from-the-beginning",
+      "at": "2026-11-23T19:50:33+00:00",
+      "status": "drafted",
+      "evidence_note": "받은 소개 글만 사용",
+      "draft": {
+        "headline": "언리얼 엔진 6, 블루프린트와 Actor Framework 제외 예정",
+        "summary": "Epic Games는 AI 기반 도구 지원을 위해 언리얼 엔진 6에서 블루프린트와 Actor Gameplay Framework를 포함할 계획을 철회하고 제외하기로 했습니다.",
+        "impact": "핵심 로직과 게임플레이 구현 방식의 변화가 예상되므로 프로젝트 아키텍처 재검토가 필요합니다.",
+        "action": "AI 기반 도구 지원 관련 최신 업데이트와 변경 사항을 확인해 보세요.",
+        "facts": [
+          "2026-11-24"
+        ],
+        "evidence": [
+          "Epic Games no longer plans to include Blueprints or Actor Gameplay Framework in Unreal Engine 6",
+          "now Blueprints and the Actor Gameplay Framework have been dropped in favor of support for AI driven tools"
+        ]
+      },
+      "korean_ratio": 1.0
+    }
+  ],
+  "verify": [
+    {
+      "title": "Unreal Engine 5.9 Released",
+      "source": "UE 공식 뉴스",
+      "url": "https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274",
+      "at": "2026-12-10T17:31:58+00:00",
+      "verdict": "pass",
+      "problems": []
+    },
+    {
+      "title": "What’s changing in the Unreal Engine EULA with 5.9",
+      "source": "UE 공식 뉴스",
+      "url": "https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9",
+      "at": "2026-12-10T00:00:00+00:00",
+      "verdict": "pass",
+      "problems": []
+    },
+    {
+      "title": "DirectXShaderCompiler v1.10.2611 릴리스: DX Compiler Release for November 2026",
+      "source": "GitHub 릴리스",
+      "url": "https://github.com/microsoft/DirectXShaderCompiler/releases/tag/v1.10.2611",
+      "at": "2026-12-02T18:01:22+00:00",
+      "verdict": "pass_after_rewrite",
+      "problems": [
+        "[코드] 근거 문장이 근거 글에 그대로 없음: \"This release of the DirectX Shader Compiler (DXC) adds produ\""
+      ],
+      "first_draft": {
+        "headline": "DirectXShaderCompiler v1.10.2611 릴리스",
+        "summary": "DirectXShaderCompiler v1.10.2611 버전이 릴리스되었으며 Shader Model 6.10에 대한 프로덕션 지원이 추가되었습니다.",
+        "impact": "언리얼 클라이언트 개발자는 셰이더 컴파일러 업데이트와 관련된 HLSL 언어 변경 사항 및 Shader Model 6.10 지원 여부를 파악해야 합니다.",
+        "action": "릴리스 노트에서 Shader Model 6.10 및 HLSL 언어 변경 사항을 확인하세요.",
+        "facts": [
+          "v1.10.2611",
+          "2026-12-03",
+          "6.10"
+        ],
+        "evidence": [
+          "DirectXShaderCompiler v1.10.2611 릴리스: DX Compiler Release for November 2026",
+          "This release of the DirectX Shader Compiler (DXC) adds production support for Shader Model 6.10, along with various language changes, SPIR-V backend improvements, and bug fixes."
+        ]
+      }
+    },
+    {
+      "title": "imgui v1.93.1 릴리스: v1.93.1",
+      "source": "GitHub 릴리스",
+      "url": "https://github.com/ocornut/imgui/releases/tag/v1.93.1",
+      "at": "2026-11-26T14:55:40+00:00",
+      "verdict": "pass_after_rewrite",
+      "problems": [
+        "[LLM] impact: 근거에 없는 언리얼 엔진 프로젝트 언급이 포함됨"
+      ],
+      "first_draft": {
+        "headline": "imgui v1.93.1 릴리스",
+        "summary": "imgui v1.93.1 버전이 릴리스되었습니다.",
+        "impact": "언리얼 엔진 프로젝트에서 Dear ImGui를 UI 및 디버깅 툴로 사용하는 클라이언트 개발자는 최신 릴리스 내역을 확인할 수 있습니다.",
+        "action": "릴리스 노트를 확인하여 변경 사항과 기능을 파악해 보세요.",
+        "facts": [
+          "v1.93.1",
+          "2026-11-26"
+        ],
+        "evidence": [
+          "imgui v1.93.1 릴리스: v1.93.1",
+          "## Dear ImGui v1.93.1 🔧"
+        ]
+      }
+    },
+    {
+      "title": "Epic Games no longer plans to include Blueprints or Actor Gameplay Framework in Unreal Engine 6",
+      "source": "Game Developer",
+      "url": "https://www.gamedeveloper.com/programming/unreal-engine-6-to-remove-blueprints-and-actor-gameplay-framework-from-the-beginning",
+      "at": "2026-11-23T19:50:33+00:00",
+      "verdict": "pass",
+      "problems": []
+    }
+  ]
+}

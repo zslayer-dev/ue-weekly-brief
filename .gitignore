@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+.env
+# 작업 메모 (내용은 REPORT.md로 옮김)
+REPORT_메모.md
