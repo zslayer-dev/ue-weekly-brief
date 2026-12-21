@@ -53,6 +53,22 @@ def test_korean_ratio_ignores_proper_nouns():
     assert nl.korean_ratio("Unreal Engine 5.9가 정식 출시되었습니다. ImGui v1.93.1도 나왔습니다.") == 1.0
 
 
+def test_stray_letters_catches_mixed_script():
+    # 12/21 30일 시험에서 실제로 나온 문장
+    assert nl.stray_letters("하드웨어 가속 मैट릭스 연산을 위한 LinAlg Matrix") == "मट"
+    assert nl.stray_letters("행렬 연산을 위해 行列을 쓴다") == "行列"
+
+
+def test_stray_letters_allows_normal_text_and_evidence_letters():
+    assert nl.stray_letters("Unreal Engine 5.9 출시 · Pokémon 협업 — α 블렌딩 💡 ✅ 「원문」") == ""
+    assert nl.stray_letters("「ドラゴン」 개발사 발표", evidence="Dragon (ドラゴン) studio") == ""
+
+
+def test_code_check_reports_stray_letters():
+    d = {"headline": "제목", "summary": "가속 मैट릭스 연산", "impact": "", "action": "", "facts": [], "evidence": []}
+    assert any("섞임" in p for p in nl.code_check(d, "matrix ops"))
+
+
 def test_korean_ratio_low_for_english_sentence():
     assert nl.korean_ratio("Unreal Engine 5.9 has been released with new editor features.") < nl.KOREAN_MIN
 

@@ -549,9 +549,24 @@ def squash(s: str) -> str:
     return re.sub(r"[\s\"']+", " ", s).strip(" .")
 
 
+def stray_letters(text: str, evidence: str = "") -> str:
+    """한글·라틴(영어, é 같은 악센트 포함)·그리스 문자가 아닌 글자. 근거 글에 원래 있던 글자는 뺀다.
+    LLM이 가끔 낱말 중간에 다른 언어 문자를 섞는다(예: '하드웨어 가속 मैट릭스'). 한글 비율 검사는
+    한글과 영어만 세므로 이런 글자를 보지 못한다."""
+    def ok(ch):
+        o = ord(ch)
+        return (not ch.isalpha() or o < 0x250 or 0x370 <= o < 0x400 or 0x1E00 <= o < 0x1F00
+                or 0xAC00 <= o <= 0xD7A3 or 0x1100 <= o < 0x1200 or 0x3130 <= o < 0x3190)
+    return "".join(dict.fromkeys(ch for ch in text if not ok(ch) and ch not in evidence))
+
+
 def code_check(d: dict, evidence: str) -> list:
-    """V-1: 요약에 나온 숫자가 근거에 그대로 있는지, 근거 문장이 근거 글에 실제로 있는지 코드로 대조한다."""
+    """V-1: 요약에 나온 숫자가 근거에 그대로 있는지, 근거 문장이 근거 글에 실제로 있는지 코드로 대조한다.
+    요약에 한국어·영어가 아닌 엉뚱한 문자가 섞였는지도 본다."""
     problems = []
+    stray = stray_letters(draft_text(d) + " " + " ".join(d["facts"]), evidence)
+    if stray:
+        problems.append(f"[코드] 한국어·영어가 아닌 문자가 섞임: '{stray[:10]}' — 그 낱말을 한국어나 영어로 고칠 것")
     have = numbers_in(evidence)
     # 버전 번호의 앞부분도 인정한다: 근거에 5.9가 있으면 'UE5'의 5, 1.10.2611이 있으면 1.10
     have |= {".".join(n.split(".")[:k]) for n in have for k in range(1, n.count(".") + 1)}
