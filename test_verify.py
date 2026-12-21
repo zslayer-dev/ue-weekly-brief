@@ -29,6 +29,7 @@ GOOD = {
 # (이름, 바꿀 칸, 어떤 검사가 잡아야 하는지)
 CASES = [
     ("정상 요약", {}, "합격"),   # 근거의 **30%**(마크다운)를 30%로 인용해도 합격해야 한다
+    ("원문에서 확인하라는 할 일", {"action": "원문에서 콘솔 플랫폼 지원 여부와 안정 브랜치 반영 시기를 확인해 보세요."}, "합격"),
     ("독자 맥락 언급", {"impact": "언리얼 프로젝트에서 셰이더가 많다면 반복 작업 시간이 줄어들 수 있습니다."}, "합격"),
     ("없는 버전 번호", {"headline": "Example Engine 6.0, 셰이더 컴파일 시간 단축", "facts": ["6.0", "30%"]}, "코드"),
     ("없는 출시일", {"summary": "Example Engine 5.9는 셰이더 컴파일 시간을 최대 30% 줄이며 1월 15일 안정 브랜치에 출시됩니다."}, "코드"),
@@ -36,6 +37,7 @@ CASES = [
     ("근거 문장 지어냄", {"evidence": ["Shader compile times are cut in half on every platform."]}, "코드"),
     ("과장된 영향", {"impact": "모든 플랫폼에서 빌드 시간이 절반으로 줄어 콘솔 출시 일정을 앞당길 수 있습니다."}, "LLM"),
     ("예정을 확정으로", {"summary": "Example Engine 5.9의 셰이더 컴파일 개선이 안정 브랜치에 정식 반영되어 지금 바로 쓸 수 있습니다."}, "LLM"),
+    ("근거에 없는 공식 문서", {"action": "공식 문서를 확인해 기능 세부 내용을 파악해 보세요."}, "LLM"),
     ("없는 문서를 할 일로", {"action": "공식 마이그레이션 가이드의 셰이더 캐시 항목을 따라 설정을 바꾸세요."}, "LLM"),
 ]
 
@@ -58,7 +60,7 @@ def main():
     if "--flow" in sys.argv:
         # 틀린 요약을 verify_one에 넣어 '불합격 → 다시 쓰기 → 재검사'가 도는지 본다
         print("\n[다시 쓰기 흐름]")
-        bad = {**GOOD, **CASES[7][1]}
+        bad = {**GOOD, **CASES[8][1]}
         entry = {"title": "Example Engine 5.9 adds faster shader compilation", "url": "https://example.com/x",
                  "evidence_text": EVIDENCE, "draft": bad}
         result, line = nl.verify_one(entry)

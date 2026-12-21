@@ -17,7 +17,7 @@ on:
         default: true
 
 permissions:
-  contents: read                  # 저장소를 읽기만 한다 (커밋하지 않음)
+  contents: write                 # 실제로 보낸 뒤 보낸 글 기록(state/)·아카이브(archive/)·실행 기록(runs/)을 커밋한다
 
 concurrency:
   group: weekly-briefing          # 두 번이 겹쳐 돌아 같은 브리핑이 두 번 가지 않게 한다
@@ -27,6 +27,9 @@ jobs:
   brief:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # 예약 실행은 실제 발송, 손으로 돌릴 때는 dry_run 체크 여부를 따른다
+      DRY_RUN: ${{ github.event_name == 'schedule' && '0' || (inputs.dry_run && '1' || '0') }}
     steps:
       - uses: actions/checkout@v7
 
@@ -42,10 +45,19 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # 예약 실행은 실제 발송, 손으로 돌릴 때는 dry_run 체크 여부를 따른다
-          DRY_RUN: ${{ github.event_name == 'schedule' && '0' || (inputs.dry_run && '1' || '0') }}
           PYTHONIOENCODING: utf-8
         run: python newsletter.py 7 --picks
+
+      - name: 보낸 기록 커밋 (실제 발송일 때만)
+        if: success() && env.DRY_RUN == '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state archive runs
+          if git diff --cached --quiet; then echo "바뀐 기록 없음"; exit 0; fi
+          git commit -m "브리핑 기록 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          git pull --rebase --quiet
+          git push
 
       - name: 실행 기록 보관 (선별 점수·요약·검수 판정·보낸 카드)
         if: always()

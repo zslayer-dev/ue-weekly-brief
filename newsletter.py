@@ -289,6 +289,55 @@ def brief_of(it: dict) -> dict:
 
 
 RUNS_DIR = Path(__file__).parent / "runs"
+SENT_PATH = Path(__file__).parent / "state" / "sent.json"     # 이미 보낸 글 {주소 키: 보낸 날짜}
+ARCHIVE_DIR = Path(__file__).parent / "archive"               # 보낸 브리핑을 주마다 마크다운으로 남긴다
+SENT_KEEP_DAYS = 90     # 이보다 오래된 기록은 지운다 (수집 기간이 7일이라 충분히 길다)
+
+
+def load_sent() -> dict:
+    return json.loads(SENT_PATH.read_text(encoding="utf-8")) if SENT_PATH.exists() else {}
+
+
+def remember_sent(urls: list, when: datetime) -> None:
+    """실제로 보낸 글의 주소를 기록한다. 다시 실행하거나 수집 기간이 겹쳐도 같은 글을 또 보내지 않으려고."""
+    sent = load_sent()
+    sent.update({link_key(u): f"{when:%Y-%m-%d}" for u in urls})
+    old = f"{when - timedelta(days=SENT_KEEP_DAYS):%Y-%m-%d}"
+    sent = {k: v for k, v in sorted(sent.items()) if v >= old}
+    SENT_PATH.parent.mkdir(exist_ok=True)
+    SENT_PATH.write_text(json.dumps(sent, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def escape_tilde(text: str) -> str:
+    """GitHub 마크다운은 한 문단에 ~가 두 번 나오면 그 사이를 취소선으로 만든다 (예: 0~3점 … 3~5건)."""
+    return re.sub(r"(?<![~\\])~(?!~)", r"\\~", text)
+
+
+def archive_markdown(messages: list) -> str:
+    """Discord로 보낸 카드를 그대로 마크다운 한 장으로 옮긴다."""
+    embeds = [e for m in messages for e in m["embeds"]]
+    head, items = embeds[0], embeds[1:]
+    lines = [f"# {head['title'].lstrip('🎮 ').strip()}", "", escape_tilde(head["description"]).replace("\n", "  \n"), ""]
+    for e in items:
+        body = re.sub(r"(?<!\n)\n(?!\n)", "  \n", escape_tilde(e["description"]))
+        lines += [f"### [{escape_tilde(e['title'])}]({e['url']})", "", body, "",
+                  f"<sub>{e.get('footer', {}).get('text', '')}</sub>", ""]
+    return "\n".join(lines)
+
+
+def write_archive(messages: list, when: datetime) -> Path:
+    """archive/YYYY-Www.md 를 쓰고, 목록(archive/README.md)을 다시 만든다."""
+    ARCHIVE_DIR.mkdir(exist_ok=True)
+    y, w, _ = when.isocalendar()
+    path = ARCHIVE_DIR / f"{y}-W{w:02d}.md"
+    path.write_text(archive_markdown(messages), encoding="utf-8")
+    rows = []
+    for f in sorted(ARCHIVE_DIR.glob("*-W*.md"), reverse=True):
+        text = f.read_text(encoding="utf-8")
+        date = re.search(r"\d{4}-\d{2}-\d{2}", text.splitlines()[0])
+        rows.append(f"- [{f.stem}]({f.name}) · {date[0] if date else ''} · {text.count(chr(10) + '### ')}건")
+    (ARCHIVE_DIR / "README.md").write_text("# 지난 브리핑\n\n" + "\n".join(rows) + "\n", encoding="utf-8")
+    return path
 
 
 def save_record(section: str, data) -> Path:
@@ -421,7 +470,9 @@ class Draft(BaseModel):
     headline: str = Field(description="한국어 제목, 40자 이내. 제품·기능 이름은 원문 표기 그대로")
     summary: str = Field(description="무엇이 바뀌었나. 근거에 있는 내용만 한국어 1~2문장, ~합니다체")
     impact: str = Field(description="언리얼 C++ 클라이언트 개발자에게 어떤 의미인지 한국어 1문장. 새로운 사실은 넣지 않는다")
-    action: str = Field(description="독자가 이번 주에 해 볼 일 한국어 1문장 (예: 릴리스 노트에서 X 항목 확인)")
+    # 예시를 '릴리스 노트에서 확인'으로 두었더니 릴리스 노트가 없는 글에도 그대로 따라 썼다 (칸 설명도 프롬프트다)
+    action: str = Field(description="독자가 이번 주에 해 볼 일 한국어 1문장. 확인할 대상은 원문 링크나 근거에 나온 것"
+                                    "(기능·버전·보고서 이름)으로 한정한다. 예: '원문에서 X 기능의 지원 플랫폼 확인'")
     facts: list[str] = Field(description="요약에 쓴 버전 번호·날짜·숫자를 근거에 적힌 표기 그대로. 없으면 빈 목록")
     evidence: list[str] = Field(description="요약의 근거가 된 근거 글 속 문장을 원문 그대로 1~3개 (번역하지 않는다)")
 
@@ -430,7 +481,8 @@ WRITER = ("당신은 언리얼 엔진으로 일하는 게임 클라이언트 개
           "주어진 근거 글만 사용해 소식 한 건을 한국어로 요약합니다. 근거에 없는 버전·날짜·숫자·기능을 만들지 마세요.\n"
           "제품·기능·회사 이름은 원문 표기(영어)를 그대로 써도 되지만 문장은 한국어로 씁니다.\n"
           "숫자는 근거의 표기 그대로 씁니다(5 million을 500만으로 바꾸는 식의 단위 환산 금지). "
-          "근거가 추측·예정으로 말한 것(appears to, expected, plans)은 요약에서도 추측·예정으로 씁니다.")
+          "근거가 추측·예정으로 말한 것(appears to, expected, plans)은 요약에서도 추측·예정으로 씁니다. "
+          "action은 근거에 나오지 않는 문서(공식 문서, 릴리스 노트, 가이드 등)를 가리키지 않습니다.")
 
 
 def korean_ratio(text: str) -> float:
@@ -492,6 +544,8 @@ CHECKER = ("당신은 기술 뉴스레터의 사실 검수자입니다. [근거 
            "근거의 추측·예정(appears to, expected, plans)을 확정처럼 쓴 것, 범위를 부풀린 것은 문제입니다.\n"
            "- impact, action: 독자에게 주는 의미와 할 일이라 해석은 허용합니다. 그러나 근거에 없는 새 사실"
            "(존재하지 않는 문서·기능·수치, 근거보다 큰 효과 주장)을 사실처럼 쓰면 문제입니다. "
+           "action이 근거에 언급되지 않은 문서(공식 문서, 릴리스 노트, 가이드 등)를 확인하라고 하는 것도 문제입니다. "
+           "원문 자체나 근거에 나온 대상을 확인하라는 것은 괜찮습니다. "
            "독자(언리얼 엔진으로 일하는 C++ 게임 클라이언트 개발자)의 작업 맥락을 언급하는 것"
            "(예: '언리얼 프로젝트에서 쓰고 있다면')은 새 사실이 아니므로 문제가 아닙니다.\n"
            "- 번역·말 바꿈·요약으로 생긴 표현 차이는 뜻이 같으면 문제가 아닙니다.\n"
@@ -564,11 +618,15 @@ def collect(s: dict) -> dict:
         except Exception:
             dead.append(name)                   # 한 곳이 실패해도 멈추지 않되 이름은 남긴다
     items = drop_duplicates(items)
+    sent = load_sent()
+    already = [it for it in items if link_key(it["url"]) in sent]
+    items = [it for it in items if link_key(it["url"]) not in sent]
     # 0건인 소스도 보이게 센다. 빈 주가 정상인 소스(MS·JetBrains·GitHub)와 죽은 소스를 구분하려고
     counts = Counter({name: 0 for name, _ in RSS_SOURCES + API_SOURCES if name not in dead})
     counts.update(it["source"] for it in items)
     by_source = " · ".join(f"{k} {v}" for k, v in counts.most_common())
     line = f"① 수집   최근 {s['days']}일 · {len(items)}건 ({by_source})"
+    line += f" · 이미 보낸 글 {len(already)}건 제외" if already else ""
     return {"collected": items, "log": [line + (f" · 응답 없음 {dead}" if dead else "")]}
 
 
@@ -750,7 +808,10 @@ def publish(s: dict) -> dict:
             return {"published": False, "log": [f"⑤ 발행   ✘ 실패 — {info} (보낸 메시지 {len(ids)}/{len(messages)})"]}
         ids.append(info)
     save_record("publish", {**record, "sent_ids": ids})
-    return {"published": True, "log": [f"⑤ 발행   ✔ Discord 저장 확인 — 메시지 {len(ids)}개 · 카드 {cards}장"]}
+    now = datetime.now(KST)
+    remember_sent([it["url"] for it in s.get("verified", [])], now)
+    page = write_archive(messages, now)
+    return {"published": True, "log": [f"⑤ 발행   ✔ Discord 저장 확인 — 메시지 {len(ids)}개 · 카드 {cards}장 · 기록 {page.parent.name}/{page.name}"]}
 
 
 # ── 발행 도우미 ──

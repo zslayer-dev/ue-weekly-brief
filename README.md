@@ -4,8 +4,11 @@
 매주 월요일 아침에 엔진·빌드 도구·C++ 라이브러리 관련 소식을 3\~5건 골라 한국어로 요약해서 Discord에 올린다.
 
 [![weekly-briefing](https://github.com/zslayer-dev/ue-weekly-brief/actions/workflows/weekly.yml/badge.svg)](https://github.com/zslayer-dev/ue-weekly-brief/actions/workflows/weekly.yml)
+[![tests](https://github.com/zslayer-dev/ue-weekly-brief/actions/workflows/tests.yml/badge.svg)](https://github.com/zslayer-dev/ue-weekly-brief/actions/workflows/tests.yml)
 
 <img src="docs/discord_2026-12-21.png" alt="Discord 발행 화면" width="520">
+
+지난 브리핑은 [`archive/`](archive/)에서 볼 수 있다.
 
 ## 배경
 
@@ -15,7 +18,7 @@
 
 LangGraph로 다섯 단계를 이었다.
 
-1. **수집**: RSS 5곳(UE 공식 뉴스·유튜브, Game Developer, MS C++ 블로그, Rider 블로그)과 GitHub 릴리스 API, Hacker News 검색 API에서 최근 7일 글을 모은다.
+1. **수집**: RSS 5곳(UE 공식 뉴스·유튜브, Game Developer, MS C++ 블로그, Rider 블로그)과 GitHub 릴리스 API, Hacker News 검색 API에서 최근 7일 글을 모은다. 이전에 보낸 글은 여기서 뺀다.
 2. **선별**: 두 번에 나눠 거른다.
    - 먼저 글마다 따로 분류와 관련도(0\~3)를 매겨 관심 밖 글을 뺀다.
    - 남은 후보를 한 번에 비교해 3\~5건을 고른다. 같은 발표를 다룬 블로그 글과 영상은 하나만 남긴다.
@@ -39,12 +42,17 @@ flowchart LR
 
 선별 점수와 탈락 이유, 요약, 검수 결과는 실행할 때마다 `runs/`에 JSON으로 남는다. 왜 이 글이 뽑혔는지 나중에 확인하려고 만든 기록이다.
 
+실제로 보낸 뒤에는 Actions가 세 가지를 저장소에 커밋한다.
+- 보낸 글 주소(`state/sent.json`): 다시 실행하거나 수집 기간이 겹쳐도 같은 글을 또 보내지 않는다.
+- 그 주의 브리핑(`archive/YYYY-Www.md`)
+- 실행 기록(`runs/`)
+
 ## 만들면서 정한 것들
 
 **검수는 코드와 LLM을 같이 쓴다.**
 - 숫자나 버전 번호, 인용문이 근거 글에 실제로 있는지는 코드로 대조하는 게 확실하다.
 - "출시 예정"을 "출시됐다"로 바꿔 쓴 것이나 효과를 부풀린 것은 코드로는 못 잡는다.
-- 일부러 틀린 요약 9개로 시험해 보니([`test_verify.py`](test_verify.py)) 두 검사가 잡는 범위가 겹치지 않았다.
+- 일부러 틀린 요약으로 시험해 보니([`test_verify.py`](test_verify.py)) 두 검사가 잡는 범위가 겹치지 않았다.
 
 **오탐 사례는 테스트로 남겼다.** 실제 데이터를 돌려 보니 문제는 오히려 검사 쪽에서 더 나왔다.
 - 릴리스 노트의 `**Shader Model 6.10**`을 LLM이 굵게 표시 없이 인용하면 인용 대조에서 떨어졌다.
@@ -53,6 +61,8 @@ flowchart LR
 **원문은 필요할 때만, robots.txt를 확인하고 가져온다.**
 - 소개 글이 짧을 때만 원문 페이지를 가져온다.
 - AI 크롤러(GPTBot, ClaudeBot 등)를 막아 둔 사이트는 일반 크롤러에 열려 있어도 가져오지 않는다. 원문이 결국 LLM에 들어가기 때문이다.
+
+**할 일 칸은 근거에 있는 것만 가리키게 했다.** 처음에는 "릴리스 노트에서 확인" 같은 말이 릴리스 노트가 없는 글에도 붙었다. 원인은 스키마 칸 설명에 예시로 적어 둔 문구였다. 모델이 그 예시를 그대로 따라 쓴 것이다. 예시를 바꾸고, 근거에 없는 문서를 가리키면 검수에서 떨어뜨리도록 했다.
 
 **원문 표현의 확신 정도를 유지한다.** 원문이 "appears to"라면 요약도 "\~로 보인다"로 쓰게 했다. 처음에는 이걸 단정형으로 바꿔 쓰는 경우가 있었다.
 
@@ -65,7 +75,8 @@ pip install -r requirements.txt
 python newsletter.py --preview      # 보낼 카드를 터미널에 출력만 함
 python newsletter.py 30 --picks     # 최근 30일 기준, 선별 점수와 탈락 이유 출력
 DRY_RUN=0 python newsletter.py      # 실제 발송
-python test_verify.py --flow        # 검수 테스트
+python -m pytest                    # 단위 테스트 (키 불필요, requirements-dev.txt)
+python test_verify.py --flow        # LLM 검수 테스트 (키 필요)
 ```
 
 기본값이 시험 실행이라 `DRY_RUN=0`을 주지 않으면 Discord로 보내지 않는다. 정기 실행은 GitHub Actions(`.github/workflows/weekly.yml`)로 돌린다.
@@ -73,11 +84,14 @@ python test_verify.py --flow        # 검수 테스트
 ## 파일
 
 - `newsletter.py`: 에이전트 본체
-- `test_verify.py`: 검수 테스트
+- `tests/`: 단위 테스트 (숫자·인용 대조, robots 판정, Discord 한도, 아카이브)
+- `test_verify.py`: 일부러 틀린 요약으로 LLM 검수를 확인하는 테스트
 - `probe_sources.py`: 소스 후보 조사에 쓴 스크립트
 - `REPORT.md`: 과제 보고서 (소스 선정 이유, 선별 기록, 회고)
 - `PRD.md`: 요구사항 정리
 - `runs/`: 실행 기록
+- `archive/`: 보낸 브리핑 모음
+- `state/sent.json`: 이미 보낸 글
 
 ## 사용한 것
 

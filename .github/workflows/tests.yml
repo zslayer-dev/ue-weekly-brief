@@ -1,0 +1,23 @@
+# 푸시할 때마다 단위 테스트를 돌린다. LLM·네트워크를 쓰지 않아 키가 필요 없다.
+name: tests
+
+on:
+  push:
+    paths-ignore: ["archive/**", "state/**", "runs/**", "**.md"]    # 주간 기록 커밋에는 돌지 않는다
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
