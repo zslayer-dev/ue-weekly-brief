@@ -38,6 +38,11 @@ RSS_SOURCES = [
     ("Game Developer", "https://www.gamedeveloper.com/rss.xml"),
     ("MS C++ 블로그",   "https://devblogs.microsoft.com/cppblog/feed/"),
     ("JetBrains Rider", "https://blog.jetbrains.com/dotnet/tag/rider/feed/"),
+    # 렌더링·그래픽스 쪽 (Game Developer 업계 뉴스에 밀려 비던 도구·라이브러리·기술 사례 칸을 채우려고 추가)
+    ("Graphics Programming weekly", "https://www.jendrikillner.com/index.xml"),
+    ("MS DirectX 블로그", "https://devblogs.microsoft.com/directx/feed/"),
+    ("AMD GPUOpen",     "https://gpuopen.com/feed/"),
+    ("Khronos 뉴스",     "https://www.khronos.org/feeds/news_feed"),
 ]
 
 # 게임 클라이언트 개발에서 널리 쓰는 C++ 라이브러리·도구 (GitHub 릴리스)

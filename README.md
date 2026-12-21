@@ -18,7 +18,7 @@
 
 LangGraph로 다섯 단계를 이었다.
 
-1. **수집**: RSS 5곳(UE 공식 뉴스·유튜브, Game Developer, MS C++ 블로그, Rider 블로그)과 GitHub 릴리스 API, Hacker News 검색 API에서 최근 7일 글을 모은다. 이전에 보낸 글은 여기서 뺀다.
+1. **수집**: RSS 9곳(UE 공식 뉴스·유튜브, Game Developer, MS C++·DirectX 블로그, Rider 블로그, AMD GPUOpen, Khronos, Graphics Programming weekly)과 GitHub 릴리스 API, Hacker News 검색 API에서 최근 7일 글을 모은다. 이전에 보낸 글은 여기서 뺀다.
 2. **선별**: 두 번에 나눠 거른다.
    - 먼저 글마다 따로 분류와 관련도(0\~3)를 매겨 관심 밖 글을 뺀다.
    - 남은 후보를 한 번에 비교해 3\~5건을 고른다. 같은 발표를 다룬 블로그 글과 영상은 하나만 남긴다.

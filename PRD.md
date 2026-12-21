@@ -77,6 +77,8 @@
 | 직접 발표 | Unreal Engine 공식 뉴스, Unreal Engine 유튜브 | RSS |
 | 직접 발표 | Microsoft C++ 팀 블로그, JetBrains Rider 블로그 | RSS |
 | 직접 발표 | 게임 개발용 C++ 라이브러리·도구 6곳의 릴리스 | GitHub REST API |
+| 직접 발표 (12/21 추가) | MS DirectX 블로그, AMD GPUOpen, Khronos 뉴스 | RSS |
+| 모음 (12/21 추가) | Graphics Programming weekly (주간 그래픽스 글 모음) | RSS |
 | 취재·반응 | Game Developer | RSS |
 | 취재·반응 | Hacker News (검색어 3개, 추천 10개 이상) | Algolia 검색 API |
 
