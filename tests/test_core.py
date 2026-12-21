@@ -143,6 +143,23 @@ def test_archive_markdown_and_index(tmp_path, monkeypatch):
     assert "2026-W52" in (tmp_path / "README.md").read_text(encoding="utf-8")
 
 
+def test_archive_same_week_appends_instead_of_overwriting(tmp_path, monkeypatch):
+    monkeypatch.setattr(nl, "ARCHIVE_DIR", tmp_path)
+
+    def week(urls):
+        items = [dict(it, url=u) for it, u in zip(_verified(len(urls)), urls)]
+        return nl.build_messages({"collected": [1] * 10, "verified": items, "drafted": []})
+
+    nl.write_archive(week(["https://a.com/1", "https://a.com/2"]), datetime(2026, 12, 21, 7, 30, tzinfo=nl.KST))
+    page = nl.write_archive(week(["https://a.com/2", "https://a.com/3"]), datetime(2026, 12, 23, 9, 0, tzinfo=nl.KST))
+    nl.write_archive(week(["https://a.com/3"]), datetime(2026, 12, 23, 9, 5, tzinfo=nl.KST))  # 새 글 없음 → 그대로
+    text = page.read_text(encoding="utf-8")
+    assert [u for u in ("https://a.com/1", "https://a.com/2", "https://a.com/3") if text.count(f"]({u})") == 1] == \
+        ["https://a.com/1", "https://a.com/2", "https://a.com/3"]
+    assert text.count("## 추가 발송 · 2026-12-23 09:00") == 1 and "09:05" not in text
+    assert "· 3건" in (tmp_path / "README.md").read_text(encoding="utf-8")
+
+
 def test_escape_tilde_keeps_intended_strikethrough():
     assert nl.escape_tilde("0~3점, 3~5건") == r"0\~3점, 3\~5건"
     assert nl.escape_tilde("~~취소~~") == "~~취소~~"

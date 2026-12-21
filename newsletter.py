@@ -313,11 +313,15 @@ def escape_tilde(text: str) -> str:
     return re.sub(r"(?<![~\\])~(?!~)", r"\\~", text)
 
 
-def archive_markdown(messages: list) -> str:
-    """Discord로 보낸 카드를 그대로 마크다운 한 장으로 옮긴다."""
+def archive_markdown(messages: list, skip_urls: str = "", extra_at: str = "") -> str:
+    """Discord로 보낸 카드를 그대로 마크다운 한 장으로 옮긴다.
+    extra_at을 주면 같은 주 페이지 뒤에 붙일 '추가 발송' 절로 만들고, skip_urls(이미 있는 페이지 내용)에 나온 글은 뺀다."""
     embeds = [e for m in messages for e in m["embeds"]]
-    head, items = embeds[0], embeds[1:]
-    lines = [f"# {head['title'].lstrip('🎮 ').strip()}", "", escape_tilde(head["description"]).replace("\n", "  \n"), ""]
+    head, items = embeds[0], [e for e in embeds[1:] if not (skip_urls and e.get("url") and f"]({e['url']})" in skip_urls)]
+    if extra_at and not items:
+        return ""
+    title = f"## 추가 발송 · {extra_at}" if extra_at else f"# {head['title'].lstrip('🎮 ').strip()}"
+    lines = [title, "", escape_tilde(head["description"]).replace("\n", "  \n"), ""]
     for e in items:
         body = re.sub(r"(?<!\n)\n(?!\n)", "  \n", escape_tilde(e["description"]))
         lines += [f"### [{escape_tilde(e['title'])}]({e['url']})", "", body, "",
@@ -326,11 +330,18 @@ def archive_markdown(messages: list) -> str:
 
 
 def write_archive(messages: list, when: datetime) -> Path:
-    """archive/YYYY-Www.md 를 쓰고, 목록(archive/README.md)을 다시 만든다."""
+    """archive/YYYY-Www.md 를 쓰고, 목록(archive/README.md)을 다시 만든다.
+    같은 주에 또 보냈으면(손으로 다시 돌린 경우) 덮어쓰지 않고 뒤에 '추가 발송' 절로 붙인다."""
     ARCHIVE_DIR.mkdir(exist_ok=True)
     y, w, _ = when.isocalendar()
     path = ARCHIVE_DIR / f"{y}-W{w:02d}.md"
-    path.write_text(archive_markdown(messages), encoding="utf-8")
+    if path.exists():
+        old = path.read_text(encoding="utf-8")
+        extra = archive_markdown(messages, skip_urls=old, extra_at=f"{when:%Y-%m-%d %H:%M}")
+        if extra:
+            path.write_text(old.rstrip("\n") + "\n\n---\n\n" + extra, encoding="utf-8")
+    else:
+        path.write_text(archive_markdown(messages), encoding="utf-8")
     rows = []
     for f in sorted(ARCHIVE_DIR.glob("*-W*.md"), reverse=True):
         text = f.read_text(encoding="utf-8")
