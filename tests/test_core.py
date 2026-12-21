@@ -182,6 +182,16 @@ def test_build_messages_respects_discord_limits():
     assert sum(len(m["embeds"]) for m in msgs) == 13
 
 
+def test_publish_halted_run_never_sends(tmp_path, monkeypatch):
+    """선별 LLM이 통째로 실패한 주를 '소식 없음' 카드로 보내면 안 된다."""
+    monkeypatch.setattr(nl, "RUNS_DIR", tmp_path)
+    monkeypatch.setenv("DRY_RUN", "0")
+    monkeypatch.setenv("DISCORD_WEBHOOK_URL", "https://example.invalid/webhook")
+    monkeypatch.setattr(nl, "send_discord", lambda *a: pytest.fail("보내면 안 됨"))
+    out = nl.publish({"collected": [1] * 20, "verified": [], "drafted": [], "halted": "선별 단계 LLM 호출 실패 (RuntimeError)"})
+    assert out["published"] is False and "보내지 않음" in out["log"][0]
+
+
 # ── 보낸 글 기억과 아카이브 ──
 def test_remember_sent_and_prune(tmp_path, monkeypatch):
     monkeypatch.setattr(nl, "SENT_PATH", tmp_path / "sent.json")

@@ -650,6 +650,7 @@ class Brief(TypedDict):
     drafted: Annotated[list, operator.add]      # ③ 요약 (여러 워커가 동시에 쓴다)
     verified: list                              # ④ 검수를 통과한 요약
     published: bool                             # ⑤ Discord가 저장을 확인했는지
+    halted: str                                 # 중간 단계가 통째로 실패한 이유. 있으면 발행하지 않는다
     log: Annotated[list, operator.add]
 
 
@@ -696,7 +697,9 @@ def select(s: dict) -> dict:
             reject(i, "1차 라벨", "LLM 호출 실패")
         save_record("select", {"criteria": CRITERIA, "error": f"{type(e).__name__}: {e}",
                                "picked": [], "rejected": rejected})
-        return {"picked": [], "rejected": rejected, "log": [f"② 선별   1차 라벨 실패 ({type(e).__name__}) → 0건"]}
+        # '소식 없음'과 'LLM 실패'는 다르다. 실패를 소식 없음 카드로 보내지 않도록 표시해 둔다
+        return {"picked": [], "rejected": rejected, "halted": f"선별 단계 LLM 호출 실패 ({type(e).__name__})",
+                "log": [f"② 선별   1차 라벨 실패 ({type(e).__name__}) → 0건"]}
 
     passed = []
     for i in range(len(items)):
@@ -840,6 +843,9 @@ def publish(s: dict) -> dict:
     cards = sum(len(m["embeds"]) for m in messages)
     dry = os.environ.get("DRY_RUN", "1") != "0"
     record = {"dry_run": dry, "messages": messages}
+    if s.get("halted"):
+        save_record("publish", {**record, "error": s["halted"]})
+        return {"published": False, "log": [f"⑤ 발행   ✘ 보내지 않음 — {s['halted']}"]}
     if dry:
         save_record("publish", record)
         return {"published": False, "log": [f"⑤ 발행   시험 실행 — 보내지 않음 (메시지 {len(messages)}개 · 카드 {cards}장, DRY_RUN=0이면 발송)"]}
@@ -939,7 +945,8 @@ def build():
     return g
 
 
-INIT = {"days": 7, "collected": [], "picked": [], "rejected": [], "drafted": [], "verified": [], "published": False, "log": []}
+INIT = {"days": 7, "collected": [], "picked": [], "rejected": [], "drafted": [], "verified": [], "published": False,
+        "halted": "", "log": []}
 
 
 def run(**changes) -> dict:
@@ -948,6 +955,10 @@ def run(**changes) -> dict:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
+    if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("OPENAI_API_KEY")):
+        # 키 없이 끝까지 돌면 '소식 없음' 카드만 남는다. 시작할 때 바로 알려 주고 실패로 끝낸다
+        print("GEMINI_API_KEY 또는 OPENAI_API_KEY 환경 변수가 없습니다. 키 없이 확인하려면: python -m pytest")
+        sys.exit(1)
     days = next((int(a) for a in sys.argv[1:] if a.isdigit()), 7)
     result = run(days=days)
     for line in result["log"]:
@@ -981,5 +992,5 @@ if __name__ == "__main__":
         for r in result["rejected"]:
             tag = f"{r.get('category', '-')}·{r.get('score', '-')}점"
             print(f"  ✘ {r['stage']} [{tag}] [{r['source']}] {r['title'][:50]}\n      ↳ {r['reason']}")
-    if os.environ.get("DRY_RUN", "1") == "0" and not result["published"]:
-        sys.exit(1)                                 # 실제 발송이 실패하면 스케줄러(Actions)가 알아채도록 실패로 끝낸다
+    if result["halted"] or (os.environ.get("DRY_RUN", "1") == "0" and not result["published"]):
+        sys.exit(1)                                 # 중간 단계나 실제 발송이 실패하면 스케줄러(Actions)가 알아채도록 실패로 끝낸다
