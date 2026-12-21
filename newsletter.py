@@ -245,16 +245,30 @@ def candidate_line(i: int, it: dict, body_chars: int) -> str:
     return head + (f"\n   {body}" if body else "")
 
 
-def label_all(items: list) -> dict:
-    """1차 라벨. 반환: {후보 번호: Label}. 답에서 빠진 번호는 없는 채로 둔다(호출한 쪽이 처리)."""
+def label_batch(items: list, idx: list) -> dict:
+    """후보 번호 목록 idx에 라벨을 한 번 매긴다. 반환: {후보 번호: Label} (LLM이 빠뜨린 번호는 없음)."""
+    listing = "\n".join(candidate_line(i, items[i], 300) for i in idx)
+    out = ask(f"{CRITERIA}\n\n아래 후보마다 따로 분류와 관련도를 매기세요. 다른 후보와 비교하지 말고 "
+              "그 글만 보고 판단합니다. 모든 번호에 하나씩 답하세요.", listing, Labels)
+    return {lb.index: lb for lb in out.labels if lb.index in idx}
+
+
+def label_all(items: list) -> tuple[dict, int]:
+    """1차 라벨. 반환: ({후보 번호: Label}, 다시 물어 채운 수).
+    LLM은 긴 목록에서 가끔 몇 건을 빠뜨린다(특히 끝쪽). 빠진 번호만 모아 한 번 더 묻고,
+    그래도 빠지면 없는 채로 둔다(호출한 쪽이 '답에서 빠짐'으로 처리)."""
     found = {}
     for start in range(0, len(items), LABEL_BATCH):
-        chunk = range(start, min(start + LABEL_BATCH, len(items)))
-        listing = "\n".join(candidate_line(i, items[i], 300) for i in chunk)
-        out = ask(f"{CRITERIA}\n\n아래 후보마다 따로 분류와 관련도를 매기세요. 다른 후보와 비교하지 말고 "
-                  "그 글만 보고 판단합니다. 모든 번호에 하나씩 답하세요.", listing, Labels)
-        found.update({lb.index: lb for lb in out.labels if lb.index in chunk})
-    return found
+        found.update(label_batch(items, list(range(start, min(start + LABEL_BATCH, len(items))))))
+    missing = [i for i in range(len(items)) if i not in found]
+    if not missing:
+        return found, 0
+    try:
+        refilled = label_batch(items, missing)
+    except Exception:
+        refilled = {}   # 다시 묻기가 실패해도 첫 답으로 계속 간다
+    found.update(refilled)
+    return found, len(refilled)
 
 
 def compare(items: list, idx: list) -> Comparison:
@@ -655,7 +669,7 @@ def select(s: dict) -> dict:
 
     # ── 1차: 한 건씩 라벨 ──
     try:
-        labels = label_all(items)
+        labels, refilled = label_all(items)
     except Exception as e:
         # 라벨이 통째로 실패하면 고를 근거가 없다. 억지로 고르지 않고 이유를 남긴 채 다음 단계로 간다
         for i in range(len(items)):
@@ -733,7 +747,9 @@ def select(s: dict) -> dict:
     picked = [{**items[i], "category": labels[i].category, "score": labels[i].score,
                "event": event, "why_picked": why} for i, why, event in picks]
 
-    record = {"criteria": CRITERIA, "candidates": len(items), "passed_label": len(passed),
+    if refilled:
+        compare_note += f" · 라벨 빠진 {refilled}건 다시 물어 채움"
+    record = {"criteria": CRITERIA, "candidates": len(items), "passed_label": len(passed), "label_refilled": refilled,
               "picked": [{**brief_of(p), "category": p["category"], "score": p["score"],
                           "event": p["event"], "reason": p["why_picked"]} for p in picked],
               "rejected": rejected}

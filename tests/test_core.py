@@ -101,6 +101,48 @@ def test_extract_body_prefers_article_paragraphs():
     assert body.startswith("본문 첫 문단") and "바깥" not in body and "짧음" not in body
 
 
+# ── 1차 라벨: LLM이 빠뜨린 후보 다시 묻기 ──
+def _fake_ask(drop_first_time, fail_retry=False):
+    """LLM 대신 쓰는 가짜 ask. 첫 호출에선 drop_first_time 번호를 빼고 답한다."""
+    calls = []
+
+    def ask(system, user, schema):
+        idx = [int(line.split(".")[0]) for line in user.splitlines() if line[:1].isdigit()]
+        calls.append(idx)
+        if len(calls) > 1 and fail_retry:
+            raise RuntimeError("500")
+        skip = drop_first_time if len(calls) == 1 else set()
+        return nl.Labels(labels=[nl.Label(index=i, category="엔진", score=3, reason="시험")
+                                 for i in idx if i not in skip])
+    return ask, calls
+
+
+def _items(n):
+    return [{"kind": "rss", "source": "시험", "title": f"글 {i}", "summary": ""} for i in range(n)]
+
+
+def test_label_all_reasks_only_missing(monkeypatch):
+    ask, calls = _fake_ask({4})
+    monkeypatch.setattr(nl, "ask", ask)
+    labels, refilled = nl.label_all(_items(5))
+    assert sorted(labels) == [0, 1, 2, 3, 4] and refilled == 1
+    assert calls == [[0, 1, 2, 3, 4], [4]]
+
+
+def test_label_all_keeps_first_answers_when_retry_fails(monkeypatch):
+    ask, calls = _fake_ask({4}, fail_retry=True)
+    monkeypatch.setattr(nl, "ask", ask)
+    labels, refilled = nl.label_all(_items(5))
+    assert sorted(labels) == [0, 1, 2, 3] and refilled == 0
+
+
+def test_label_all_no_retry_when_complete(monkeypatch):
+    ask, calls = _fake_ask(set())
+    monkeypatch.setattr(nl, "ask", ask)
+    labels, refilled = nl.label_all(_items(3))
+    assert sorted(labels) == [0, 1, 2] and refilled == 0 and len(calls) == 1
+
+
 # ── 발행 카드 ──
 def _verified(n, title_len=30, body_len=200):
     it = {"url": "https://example.com", "source": "시험", "at": datetime(2026, 12, 21, tzinfo=timezone.utc),
