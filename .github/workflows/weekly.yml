@@ -1,0 +1,56 @@
+# 매주 월요일 아침 7시 30분(KST)에 브리핑을 만들어 Discord로 보낸다 (PRD P-7)
+#
+# 필요한 Secrets (Settings → Secrets and variables → Actions):
+#   GEMINI_API_KEY       Gemini 키
+#   DISCORD_WEBHOOK_URL  보낼 채널의 웹훅 주소
+# GITHUB_TOKEN은 Actions가 자동으로 준다 (GitHub API 한도: 시간당 60회 → 1,000회)
+name: weekly-briefing
+
+on:
+  schedule:
+    - cron: "30 22 * * 0"        # 일요일 22:30 UTC = 월요일 07:30 KST. GitHub 사정으로 몇 분~수십 분 늦을 수 있다
+  workflow_dispatch:              # Actions 탭에서 손으로 돌리기
+    inputs:
+      dry_run:
+        description: "시험 실행 (체크하면 Discord로 보내지 않는다)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read                  # 저장소를 읽기만 한다 (커밋하지 않음)
+
+concurrency:
+  group: weekly-briefing          # 두 번이 겹쳐 돌아 같은 브리핑이 두 번 가지 않게 한다
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 브리핑 만들고 보내기
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 예약 실행은 실제 발송, 손으로 돌릴 때는 dry_run 체크 여부를 따른다
+          DRY_RUN: ${{ github.event_name == 'schedule' && '0' || (inputs.dry_run && '1' || '0') }}
+          PYTHONIOENCODING: utf-8
+        run: python newsletter.py 7 --picks
+
+      - name: 실행 기록 보관 (선별 점수·요약·검수 판정·보낸 카드)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: runs-${{ github.run_number }}
+          path: runs/
+          retention-days: 90
