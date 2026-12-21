@@ -1,111 +1,88 @@
-# 🎮 UE Weekly Brief
+# UE Weekly Brief
 
-**언리얼 엔진 게임 클라이언트 개발자를 위한 AI 주간 기술 브리핑 에이전트**
-
-흩어진 엔진·도구·업계 소식을 매주 모아서, 독자에게 필요한 3\~5건을 고르고, 한국어로 요약한 뒤, 사실을 검수해서 Discord로 보냅니다.
+언리얼 엔진 클라이언트 개발자용 주간 기술 소식 브리핑 봇.
+매주 월요일 아침에 엔진·빌드 도구·C++ 라이브러리 관련 소식을 3\~5건 골라 한국어로 요약해서 Discord에 올린다.
 
 [![weekly-briefing](https://github.com/zslayer-dev/ue-weekly-brief/actions/workflows/weekly.yml/badge.svg)](https://github.com/zslayer-dev/ue-weekly-brief/actions/workflows/weekly.yml)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-1.2-1C3C3C)
-![Gemini](https://img.shields.io/badge/LLM-Gemini%203.5%20Flash--Lite-8E75B2?logo=googlegemini&logoColor=white)
-![Discord](https://img.shields.io/badge/Publish-Discord-5865F2?logo=discord&logoColor=white)
 
-<p align="center">
-  <img src="docs/discord_2026-12-21.png" alt="Discord로 발행된 주간 브리핑" width="560">
-</p>
+<img src="docs/discord_2026-12-21.png" alt="Discord 발행 화면" width="520">
 
----
+## 배경
 
-## 왜 만들었나
+엔진 업데이트, MSVC나 Rider 같은 도구 변경, ImGui·DXC 같은 라이브러리 릴리스가 각각 다른 곳에 올라온다. 업계 매체 기사는 대부분 인사·투자·판매량 이야기라 실제로 챙길 만한 건 적다. 한 주 치 31건을 직접 분류해 봤더니 기술 관련은 6\~7건 정도였다. 이걸 매주 사람이 훑는 대신 에이전트에게 맡겨 봤다.
 
-언리얼로 일하는 클라이언트 개발자가 챙겨야 할 변화는 여러 곳에 흩어져 있습니다. 엔진 새 버전, MSVC·Rider 같은 빌드 도구, ImGui·DXC 같은 C++ 라이브러리, 스토어 정책이 각각 공식 블로그, 유튜브, GitHub 릴리스, 업계 매체에 따로 올라옵니다.
+## 동작 방식
 
-그런데 그 대부분은 인사·투자 같은 회사 소식이거나 다른 직군용 내용입니다. 한 주 동안 31건을 직접 분류해 보니 **기술 소식은 6\~7건뿐**이었습니다. 이 에이전트는 그 몇 건을 대신 골라, **"그래서 이번 주에 무엇을 확인하면 되는가"** 까지 정리해 줍니다.
+LangGraph로 다섯 단계를 이었다.
 
-## 주요 기능
-
-| | 기능 | 설명 |
-|---|---|---|
-| 📥 | **수집** | RSS 5곳 + GitHub 릴리스 API + Hacker News API. 소스가 실패하거나 0건이어도 로그에 구분해 남기고 계속 진행 |
-| 🎯 | **2단계 선별** | ① 글마다 따로 분류·관련도(0\~3점)·이유를 매겨 관심 밖 글을 거르고, ② 남은 후보끼리 비교해 3\~5건을 고름. 같은 사건(블로그 글과 영상)은 하나만 남김 |
-| ✍️ | **병렬 요약** | LangGraph `Send`로 소식마다 워커를 띄움. 요약에 **💡 영향**(독자에게 주는 의미)과 **✅ 이번 주 할 일**을 함께 씀 |
-| 🔍 | **이중 검수** | 코드 검사(숫자·인용이 근거에 실제로 있는가) + 별도 LLM 검사(추측을 단정으로, 과장, 없는 문서). 불합격이면 1회 다시 쓰고, 또 떨어지면 그 소식만 뺌 |
-| 📨 | **발행** | Discord 웹훅 카드. `wait=true`로 저장까지 확인하고 Discord 한도(카드 10장·6000자)에 맞춰 메시지를 나눔 |
-| ⏰ | **자동 실행** | GitHub Actions로 매주 월요일 07:30 KST. 실행 기록은 아티팩트로 보관 |
-
-## 구조
+1. **수집**: RSS 5곳(UE 공식 뉴스·유튜브, Game Developer, MS C++ 블로그, Rider 블로그)과 GitHub 릴리스 API, Hacker News 검색 API에서 최근 7일 글을 모은다.
+2. **선별**: 두 번에 나눠 거른다.
+   - 먼저 글마다 따로 분류와 관련도(0\~3)를 매겨 관심 밖 글을 뺀다.
+   - 남은 후보를 한 번에 비교해 3\~5건을 고른다. 같은 발표를 다룬 블로그 글과 영상은 하나만 남긴다.
+3. **요약**: 고른 글마다 `Send`로 워커를 띄워 병렬로 요약한다. 요약 외에 "독자에게 어떤 의미인지"와 "이번 주에 해 볼 일"을 한 줄씩 붙인다.
+4. **검수**: 코드 검사와 LLM 검사를 둘 다 돌린다. 불합격하면 지적 사항을 주고 한 번 다시 쓰게 하고, 또 떨어지면 그 글만 뺀다.
+5. **발행**: Discord 웹훅으로 보낸다. `wait=true`로 저장까지 확인한다.
 
 ```mermaid
 flowchart LR
-    subgraph collect["① 수집"]
-        R[RSS 5곳] --> C[정규화 · 중복 제거]
-        G[GitHub Releases] --> C
-        H[Hacker News] --> C
-    end
-    C --> S["② 선별<br/>라벨 → 비교"]
-    S -->|0건| P
-    S -->|Send| W1["③ 요약 워커"]
-    S -->|Send| W2["③ 요약 워커"]
-    W1 -. "robots.txt 확인 후 원문" .-> WEB[(원문)]
-    W1 --> V["④ 검수<br/>코드 + LLM<br/>1회 다시 쓰기"]
-    W2 --> V
-    V --> P["⑤ 발행"]
+    R[RSS 5곳] --> C[수집]
+    G[GitHub Releases] --> C
+    H[Hacker News] --> C
+    C --> S[선별]
+    S -->|글마다 Send| W[요약]
+    W --> V[검수]
+    V --> P[발행]
     P --> D[Discord]
-    S & V & P -.-> F[(runs/*.json<br/>선별·검수 기록)]
+    S -.-> F[(runs/*.json)]
+    V -.-> F
 ```
 
-## 설계에서 신경 쓴 점
+선별 점수와 탈락 이유, 요약, 검수 결과는 실행할 때마다 `runs/`에 JSON으로 남는다. 왜 이 글이 뽑혔는지 나중에 확인하려고 만든 기록이다.
 
-**🧪 검수는 "잡는 것"보다 "맞는 걸 떨어뜨리지 않는 것"이 더 어려웠습니다**
-- 실제 데이터에서 다시 쓰기가 일어난 경우는 대부분 검사 쪽 오탐이었습니다. 예를 들어 릴리스 노트의 `**Shader Model 6.10**`을 굵게 표시 없이 인용하면 인용 대조에서 걸렸습니다.
-- 찾아낸 오탐은 모두 [`test_verify.py`](test_verify.py)에 "합격해야 하는 사례"로 넣었습니다. 버그를 고칠 때 회귀 테스트를 추가하는 것과 같은 방식입니다.
+## 만들면서 정한 것들
 
-| 일부러 틀린 요약 | 잡은 쪽 |
-|---|---|
-| 없는 버전 번호 · 없는 출시일 · 숫자 바꿈 · 지어낸 인용 | 코드 검사 |
-| 과장된 영향 · 예정을 확정으로 · 없는 문서를 할 일로 | LLM 검사 |
-| 정상 요약 · 독자 맥락 언급 (합격해야 함) | 둘 다 통과 |
+**검수는 코드와 LLM을 같이 쓴다.**
+- 숫자나 버전 번호, 인용문이 근거 글에 실제로 있는지는 코드로 대조하는 게 확실하다.
+- "출시 예정"을 "출시됐다"로 바꿔 쓴 것이나 효과를 부풀린 것은 코드로는 못 잡는다.
+- 일부러 틀린 요약 9개로 시험해 보니([`test_verify.py`](test_verify.py)) 두 검사가 잡는 범위가 겹치지 않았다.
 
-→ **9/9 기대대로 판정.** 두 검사가 잡는 범위가 달라서 둘 다 필요합니다.
+**오탐 사례는 테스트로 남겼다.** 실제 데이터를 돌려 보니 문제는 오히려 검사 쪽에서 더 나왔다.
+- 릴리스 노트의 `**Shader Model 6.10**`을 LLM이 굵게 표시 없이 인용하면 인용 대조에서 떨어졌다.
+- 고칠 때마다 해당 사례를 "합격해야 하는 케이스"로 테스트에 추가했다.
 
-**🤝 수집 예의**
-- RSS와 공식 API만 씁니다.
-- 원문을 가져오기 전에 robots.txt를 확인합니다. 일반 수집기 규칙뿐 아니라 **AI 수집기(GPTBot·ClaudeBot 등) 차단도 따릅니다.** 원문이 LLM에 들어가기 때문입니다. 차단한 사이트는 RSS 소개 글만 씁니다.
+**원문은 필요할 때만, robots.txt를 확인하고 가져온다.**
+- 소개 글이 짧을 때만 원문 페이지를 가져온다.
+- AI 크롤러(GPTBot, ClaudeBot 등)를 막아 둔 사이트는 일반 크롤러에 열려 있어도 가져오지 않는다. 원문이 결국 LLM에 들어가기 때문이다.
 
-**🗣️ 추측은 추측으로**
-- 원문이 "appears to update"라면 요약도 "…하는 것으로 보입니다"로 씁니다. 작성 규칙과 검수 기준 양쪽에 넣었습니다.
+**원문 표현의 확신 정도를 유지한다.** 원문이 "appears to"라면 요약도 "\~로 보인다"로 쓰게 했다. 처음에는 이걸 단정형으로 바꿔 쓰는 경우가 있었다.
 
-**📋 기준대로 골랐는지 확인할 수 있게**
-- 선별 기준을 문장으로 정의했습니다. 모든 후보의 분류·점수·탈락 이유를 [`runs/`](runs/)에 남겨, 사람이 나중에 확인할 수 있습니다.
-
-## 빠르게 실행해 보기
+## 실행
 
 ```bash
 pip install -r requirements.txt
 
-# 환경 변수: GEMINI_API_KEY (또는 OPENAI_API_KEY), DISCORD_WEBHOOK_URL
-python newsletter.py --preview          # 시험 실행: 보낼 카드를 터미널에 출력 (발송 안 함)
-python newsletter.py 30 --picks         # 최근 30일 · 선별 결과(점수·탈락 이유)까지 출력
-DRY_RUN=0 python newsletter.py          # 실제 발송
-python test_verify.py --flow            # 검수 시험: 일부러 틀린 요약 9건
+# 필요한 환경 변수: GEMINI_API_KEY (또는 OPENAI_API_KEY), DISCORD_WEBHOOK_URL
+python newsletter.py --preview      # 보낼 카드를 터미널에 출력만 함
+python newsletter.py 30 --picks     # 최근 30일 기준, 선별 점수와 탈락 이유 출력
+DRY_RUN=0 python newsletter.py      # 실제 발송
+python test_verify.py --flow        # 검수 테스트
 ```
+
+기본값이 시험 실행이라 `DRY_RUN=0`을 주지 않으면 Discord로 보내지 않는다. 정기 실행은 GitHub Actions(`.github/workflows/weekly.yml`)로 돌린다.
 
 ## 파일
 
-| 파일 | 내용 |
-|---|---|
-| [`newsletter.py`](newsletter.py) | 에이전트 전체 (수집 → 선별 → 요약 → 검수 → 발행) |
-| [`test_verify.py`](test_verify.py) | 검수 시험: 틀린 요약을 넣어 걸러 내는지 확인 |
-| [`probe_sources.py`](probe_sources.py) | 소스 후보 12곳 측정 (글 수, 소개 글 길이) |
-| [`REPORT.md`](REPORT.md) | 프로젝트 보고서: 소스 채택표, 선별 기록, 실행 기록, 회고 |
-| [`PRD.md`](PRD.md) | 요구사항 문서 |
-| [`runs/`](runs/) | 실행 기록 (선별 점수·라벨·탈락 이유, 요약, 검수 판정, 보낸 카드) |
-| [`.github/workflows/weekly.yml`](.github/workflows/weekly.yml) | 매주 자동 실행 |
+- `newsletter.py`: 에이전트 본체
+- `test_verify.py`: 검수 테스트
+- `probe_sources.py`: 소스 후보 조사에 쓴 스크립트
+- `REPORT.md`: 과제 보고서 (소스 선정 이유, 선별 기록, 회고)
+- `PRD.md`: 요구사항 정리
+- `runs/`: 실행 기록
 
-## 기술 스택
+## 사용한 것
 
-Python 3.12 · LangGraph (StateGraph, `Send` 병렬 실행) · OpenAI SDK 구조화 출력(Pydantic) + Gemini OpenAI 호환 API · feedparser · Discord Webhook · GitHub Actions
+Python 3.12, LangGraph, OpenAI Python SDK(Gemini OpenAI 호환 엔드포인트로 연결), Pydantic, feedparser, GitHub Actions
 
 ---
 
-<sub>LLM 에이전트 교육 과정의 프로젝트 과제로 만들었습니다. 요약은 AI가 작성하므로, 자세한 내용은 각 카드의 원문 링크를 확인하세요.</sub>
+LLM 에이전트 교육 과정의 프로젝트 과제로 만들었다.
