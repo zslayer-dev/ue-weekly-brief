@@ -1,7 +1,7 @@
 # UE Weekly Brief
 
 언리얼 엔진 클라이언트 개발자용 주간 기술 소식 브리핑 봇.
-매주 월요일 아침에 엔진·빌드 도구·C++ 라이브러리 관련 소식을 3\~5건 골라 한국어로 요약해서 Discord에 올린다.
+매주 월요일 아침에 엔진·빌드 도구·C++ 라이브러리·그래픽스 API 관련 소식을 3\~5건 골라 한국어로 요약해서 Discord에 올린다.
 
 [![weekly-briefing](https://github.com/zslayer-dev/ue-weekly-brief/actions/workflows/weekly.yml/badge.svg)](https://github.com/zslayer-dev/ue-weekly-brief/actions/workflows/weekly.yml)
 [![tests](https://github.com/zslayer-dev/ue-weekly-brief/actions/workflows/tests.yml/badge.svg)](https://github.com/zslayer-dev/ue-weekly-brief/actions/workflows/tests.yml)
@@ -12,7 +12,7 @@
 
 ## 배경
 
-엔진 업데이트, MSVC나 Rider 같은 도구 변경, ImGui·DXC 같은 라이브러리 릴리스가 각각 다른 곳에 올라온다. 업계 매체 기사는 대부분 인사·투자·판매량 이야기라 실제로 챙길 만한 건 적다. 한 주 치 31건을 직접 분류해 봤더니 기술 관련은 6\~7건 정도였다. 이걸 매주 사람이 훑는 대신 에이전트에게 맡겨 봤다.
+엔진 업데이트, MSVC나 Rider 같은 도구 변경, ImGui·DXC 같은 라이브러리 릴리스, DirectX·Vulkan 소식이 각각 다른 곳에 올라온다. 업계 매체 기사는 대부분 인사·투자·판매량 이야기라 실제로 챙길 만한 건 적다. 한 주 치 31건을 직접 분류해 봤더니 기술 관련은 6\~7건 정도였다. 이걸 매주 사람이 훑는 대신 에이전트에게 맡겨 봤다.
 
 ## 동작 방식
 
@@ -20,7 +20,7 @@ LangGraph로 다섯 단계를 이었다.
 
 1. **수집**: RSS 9곳(UE 공식 뉴스·유튜브, Game Developer, MS C++·DirectX 블로그, Rider 블로그, AMD GPUOpen, Khronos, Graphics Programming weekly)과 GitHub 릴리스 API, Hacker News 검색 API에서 최근 7일 글을 모은다. 이전에 보낸 글은 여기서 뺀다.
 2. **선별**: 두 번에 나눠 거른다.
-   - 먼저 글마다 따로 분류와 관련도(0\~3)를 매겨 관심 밖 글을 뺀다.
+   - 먼저 글마다 따로 분류와 관련도(0\~3)를 매겨 관심 밖 글을 뺀다. LLM이 답에서 빠뜨린 글은 그것만 모아 한 번 더 묻는다.
    - 남은 후보를 한 번에 비교해 3\~5건을 고른다. 같은 발표를 다룬 블로그 글과 영상은 하나만 남긴다.
 3. **요약**: 고른 글마다 `Send`로 워커를 띄워 병렬로 요약한다. 요약 외에 "독자에게 어떤 의미인지"와 "이번 주에 해 볼 일"을 한 줄씩 붙인다.
 4. **검수**: 코드 검사와 LLM 검사를 둘 다 돌린다. 불합격하면 지적 사항을 주고 한 번 다시 쓰게 하고, 또 떨어지면 그 글만 뺀다.
@@ -28,7 +28,7 @@ LangGraph로 다섯 단계를 이었다.
 
 ```mermaid
 flowchart LR
-    R[RSS 5곳] --> C[수집]
+    R[RSS 9곳] --> C[수집]
     G[GitHub Releases] --> C
     H[Hacker News] --> C
     C --> S[선별]
@@ -44,7 +44,7 @@ flowchart LR
 
 실제로 보낸 뒤에는 Actions가 세 가지를 저장소에 커밋한다.
 - 보낸 글 주소(`state/sent.json`): 다시 실행하거나 수집 기간이 겹쳐도 같은 글을 또 보내지 않는다.
-- 그 주의 브리핑(`archive/YYYY-Www.md`)
+- 그 주의 브리핑(`archive/YYYY-Www.md`): 같은 주에 손으로 다시 보내면 덮어쓰지 않고 "추가 발송"으로 이어 붙인다.
 - 실행 기록(`runs/`)
 
 ## 만들면서 정한 것들
@@ -63,6 +63,10 @@ flowchart LR
 - AI 크롤러(GPTBot, ClaudeBot 등)를 막아 둔 사이트는 일반 크롤러에 열려 있어도 가져오지 않는다. 원문이 결국 LLM에 들어가기 때문이다.
 
 **할 일 칸은 근거에 있는 것만 가리키게 했다.** 처음에는 "릴리스 노트에서 확인" 같은 말이 릴리스 노트가 없는 글에도 붙었다. 원인은 스키마 칸 설명에 예시로 적어 둔 문구였다. 모델이 그 예시를 그대로 따라 쓴 것이다. 예시를 바꾸고, 근거에 없는 문서를 가리키면 검수에서 떨어뜨리도록 했다.
+
+**한글 비율만으로는 언어 검사가 안 됐다.** 요약 한 건에 "하드웨어 가속 मैट릭스 연산"처럼 힌디 문자가 섞여 나왔는데, 한글과 영어만 세는 비율 검사는 100%로 통과시켰다. 지금은 한글·라틴·그리스 문자가 아닌 글자가 있으면(근거 글에 원래 있던 글자는 제외) 검수에서 다시 쓰게 한다.
+
+**소스는 늘리기 전에 재 봤다.** 업계 매체는 글이 많아도 기술 소식 비율이 낮다(30일 48건 중 3건 통과). 그래픽스 쪽 블로그 4곳을 후보로 두고 30일 글 수와 robots 정책을 확인한 뒤 넣었더니, 1차 통과가 18건에서 25건으로 늘었고 그중 15건이 새 소스였다. 글은 많은데 대부분 주제가 다른 NVIDIA 블로그는 뺐다.
 
 **원문 표현의 확신 정도를 유지한다.** 원문이 "appears to"라면 요약도 "\~로 보인다"로 쓰게 했다. 처음에는 이걸 단정형으로 바꿔 쓰는 경우가 있었다.
 
@@ -84,7 +88,7 @@ python test_verify.py --flow        # LLM 검수 테스트 (키 필요)
 ## 파일
 
 - `newsletter.py`: 에이전트 본체
-- `tests/`: 단위 테스트 (숫자·인용 대조, robots 판정, Discord 한도, 아카이브)
+- `tests/`: 단위 테스트 (숫자·인용 대조, 다른 언어 문자, robots 판정, 라벨 다시 묻기, Discord 한도, 아카이브)
 - `test_verify.py`: 일부러 틀린 요약으로 LLM 검수를 확인하는 테스트
 - `probe_sources.py`: 소스 후보 조사에 쓴 스크립트
 - `REPORT.md`: 과제 보고서 (소스 선정 이유, 선별 기록, 회고)
